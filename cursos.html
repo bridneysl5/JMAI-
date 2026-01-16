@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos - Academia Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        headline: ['"Montserrat"', 'sans-serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#304c69',
+                            primary: '#116bcf',
+                            teal: '#06d0c6',
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            surface: '#334155',
+                            light: '#fcfcfc',
+                        }
+                    },
+                    boxShadow: {
+                        'glow-teal': '0 0 25px -5px rgba(6, 208, 198, 0.3)',
+                        'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.08)',
+                        'soft': '0 15px 30px -5px rgba(0, 0, 0, 0.04)',
+                        'glow': '0 0 20px rgba(17, 107, 207, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .font-headline { letter-spacing: -0.02em; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- ESTILO BANNER PREMIUM --- */
+        .bg-premium-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+        }
+
+        .text-shine-blue { 
+            background: linear-gradient(to right, #bfdbfe 20%, #ffffff 40%, #bfdbfe 60%); 
+            background-size: 200% auto; 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            animation: shine 6s linear infinite; 
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .course-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .badge-new-anim {
+            background: #116bcf;
+            box-shadow: 0 0 0 0 rgba(17, 107, 207, 0.7);
+            animation: pulse-blue 2s infinite;
+        }
+        @keyframes pulse-blue {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(17, 107, 207, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(17, 107, 207, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(17, 107, 207, 0); }
+        }
+
+        /* --- BOTÓN: FONDO DEGRADADO, TEXTO BLANCO --- */
+        .btn-info-gradient {
+            background: linear-gradient(90deg, #116bcf, #06d0c6);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #ffffff; /* Texto blanco solicitado */
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(17, 107, 207, 0.15);
+            cursor: pointer;
+        }
+        
+        .btn-info-gradient:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(17, 107, 207, 0.3);
+        }
+
+        #mobile-drawer {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(100%);
+        }
+        #mobile-drawer.active { transform: translateY(0); }
+        #overlay { transition: opacity 0.3s ease; pointer-events: none; opacity: 0; }
+        #overlay.active { pointer-events: auto; opacity: 1; }
+
+        /* --- ESTILOS PARA CURSOR PERSONALIZADO --- */
+        :root {
+            --tech-blue: #116bcf;
+            --tech-cyan: #06d0c6;
+        }
+
+        /* Ocultar el cursor real en toda la página */
+        html, body {
+            cursor: none !important;
+        }
+
+        /* Punto central blanco y nítido */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Aura con degradado e inercia - Solo borde, sin fondo */
+        #cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 2px solid var(--tech-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(6, 208, 198, 0.3);
+            transition: transform 0.2s ease-out, width 0.3s, height 0.3s, opacity 0.3s, border-color 0.3s;
+        }
+        
+        /* Animación del borde con degradado usando conic-gradient */
+        #cursor-outline::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--tech-blue), var(--tech-cyan), var(--tech-blue));
+            -webkit-mask: radial-gradient(circle, transparent 18px, black 20px);
+            mask: radial-gradient(circle, transparent 18px, black 20px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Estilo de las partículas tecnológicas */
+        .tech-particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9997;
+            background: linear-gradient(45deg, var(--tech-blue), var(--tech-cyan));
+            opacity: 0.6;
+            animation: techFadeOut 0.8s forwards;
+        }
+
+        @keyframes techFadeOut {
+            to {
+                transform: scale(0) translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Estado especial cuando el usuario pasa sobre un link o botón */
+        .cursor-hover #cursor-outline {
+            width: 60px;
+            height: 60px;
+            opacity: 0.7;
+        }
+
+        .cursor-hover #cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--tech-cyan);
+        }
+
+        /* --- ESTILOS PARA NAVEGACIÓN --- */
+        :root {
+            --color-primary: #304c69; /* Azul Profundo */
+            --color-secondary: #116bcf; /* Azul Eléctrico */
+            --color-accent: #06d0c6; /* Cian Brillante */
+        }
+
+        .nav-link {
+            color: var(--color-primary);
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(6, 208, 198, 0.4);
+            filter: brightness(1.05);
+        }
+        
+        .logo-hex {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        }
+
+        .text-primary-custom { color: var(--color-primary); }
+        .text-accent-custom { color: var(--color-accent); }
+    </style>
+</head>
+<body class="bg-white text-brand-dark font-sans selection:bg-brand-primary selection:text-white">
+
+    <!-- Cursor Personalizado -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <!-- NAVEGACIÓN -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-22 py-4">
+                
+                <!-- Sección del Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="logo-hex w-12 h-12 flex items-center justify-center transition-transform group-hover:scale-105">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold text-primary-custom leading-none tracking-tight">JM AI</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase mt-1">Consulting</span>
+                    </div>
+                </div>
+
+                <!-- Enlaces de Navegación (Escritorio) -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="index.html" class="nav-link text-xs font-normal uppercase tracking-widest">Inicio</a>
+                    <a href="cursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Capacitaciones</a>
+                    <a href="masterclass.html" class="nav-link text-xs font-normal uppercase tracking-widest">Masterclass</a>
+                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Consultoría</a>
+                    <a href="recursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Recursos</a>
+                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Contacto</a>
+                </nav>
+
+                <!-- Acciones de la Derecha -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <!-- Icono Carrito -->
+                    <button class="text-primary-custom hover:text-accent-custom transition-all duration-300 transform hover:scale-110 relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-accent-custom text-[10px] font-bold text-white w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <!-- Botón Aula Virtual -->
+                    <a href="#" class="gradient-btn px-8 py-3 rounded-full text-white text-xs font-extrabold uppercase tracking-[0.15em] shadow-lg">
+                        Aula Virtual
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-primary-custom focus:outline-none">
+                        <svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-50 px-6 pt-6 pb-10 space-y-4 shadow-xl">
+            <a href="index.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Inicio</a>
+            <a href="cursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Capacitaciones</a>
+            <a href="masterclass.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Masterclass</a>
+            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Consultoría</a>
+            <a href="recursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Recursos</a>
+            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Contacto</a>
+            <div class="flex flex-col space-y-4 pt-6">
+                <button class="text-primary-custom font-bold uppercase tracking-widest flex items-center justify-center py-3 bg-slate-50 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Carrito (0)
+                </button>
+                <a href="#" class="gradient-btn w-full py-4 rounded-xl text-white text-sm font-extrabold uppercase tracking-widest text-center shadow-md">
+                    Aula Virtual
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- BANNER ESTILO PREMIUM --- -->
+    <section class="relative h-[20vh] md:h-[25vh] flex items-center justify-center overflow-hidden bg-premium-banner">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-blue-900/60 z-0 pointer-events-none"></div>
+        <div class="absolute inset-0 overflow-hidden z-0">
+           <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 30px 30px;"></div>
+           <div class="absolute top-[-50%] left-[-10%] w-[60%] h-[150%] bg-blue-400/15 rounded-full blur-[100px]"></div>
+           <div class="absolute bottom-[-20%] right-[-5%] w-[40%] h-[100%] bg-brand-teal/10 rounded-full blur-[80px]"></div>
+        </div>
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight font-headline uppercase tracking-tight text-shine-blue drop-shadow-2xl">
+                Cursos
+            </h1>
+        </div>
+    </section>
+
+    <!-- --- CONTENIDO PRINCIPAL CON SIDEBAR --- -->
+    <main class="max-w-[1440px] mx-auto px-4 md:px-8 py-10 md:py-16">
+        
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+            
+            <!-- PARTE IZQUIERDA: BUSCADOR Y ÁREAS -->
+            <aside class="w-full lg:w-[260px] lg:sticky lg:top-8 space-y-6 flex-shrink-0">
+                
+                <!-- Buscador -->
+                <div class="space-y-2">
+                    <h3 class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500 ml-2">¿Qué quieres aprender?</h3>
+                    <div class="relative group">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-brand-primary transition-colors w-4 h-4"></i>
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Buscar curso..."
+                            class="w-full bg-slate-50 border border-slate-100 rounded-xl py-4 pl-12 pr-5 text-xs font-semibold focus:ring-4 focus:ring-brand-primary/5 outline-none transition-all placeholder:text-slate-400 shadow-sm"
+                        >
+                    </div>
+                </div>
+
+                <!-- Áreas (Desktop) -->
+                <div class="hidden lg:block space-y-2">
+                    <h3 class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500 ml-2">Categorías</h3>
+                    <div id="desktop-filters" class="flex flex-col">
+                        <!-- JS genera aquí -->
+                    </div>
+                </div>
+
+                <!-- Botón Móvil -->
+                <div class="lg:hidden">
+                    <button onclick="toggleDrawer(true)" class="flex items-center justify-between w-full px-5 py-4 bg-white border border-slate-100 rounded-xl shadow-soft font-bold text-[10px] tracking-widest uppercase active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="list-filter" class="w-4 h-4 text-brand-primary"></i>
+                            <span id="mobile-filter-label" class="text-slate-700 font-bold">Todas las áreas</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- PARTE DERECHA: GRID DE CURSOS (3 COLUMNAS LAPTOP) -->
+            <section class="flex-grow w-full">
+                
+                <!-- Info Resultados -->
+                <div class="mb-8 flex items-center justify-between border-b border-slate-100 pb-4">
+                   <div class="flex items-center gap-3">
+                      <div class="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse"></div>
+                      <span id="results-count" class="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                        Actualizando lista...
+                      </span>
+                   </div>
+                </div>
+
+                <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- JS genera aquí -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FOOTER LIMPIO -->
+        <footer class="mt-32 border-t border-slate-100 pt-10 text-center">
+            <div class="w-10 h-10 rounded-xl btn-info-gradient mx-auto flex items-center justify-center text-white shadow-glow">
+                <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+            </div>
+        </footer>
+    </main>
+
+    <!-- DRAWER MÓVIL -->
+    <div id="overlay" class="fixed inset-0 bg-brand-dark/40 backdrop-blur-md z-[100] lg:hidden" onclick="toggleDrawer(false)"></div>
+    <div id="mobile-drawer" class="fixed bottom-0 left-0 right-0 bg-white rounded-t-[2.5rem] p-10 z-[101] lg:hidden shadow-2xl">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-xl font-bold tracking-tight text-brand-dark">Seleccionar Área</h2>
+            <button onclick="toggleDrawer(false)" class="p-2 bg-slate-100 rounded-full text-slate-500">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="mobile-filters-list" class="grid grid-cols-1 gap-3 max-h-[60vh] overflow-y-auto pr-2 no-scrollbar pb-6">
+        </div>
+    </div>
+
+    <script>
+        const COURSES_DATA = [
+            { id: 1, title: "GROWTH MARKETING: DE 0 A 100", category: "Marketing", level: "NUEVO", description: "Domina las métricas, funnels y experimentos para escalar cualquier negocio digital.", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, title: "PYTHON PARA DATA SCIENCE", category: "Programación", level: "NUEVO", description: "Aprende a analizar datos, crear visualizaciones impactantes y modelos predictivos.", image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&q=80" },
+            { id: 3, title: "HABLAR EN PÚBLICO CON IMPACTO", category: "Liderazgo", level: "NUEVO", description: "Técnicas de oratoria y storytelling para presentaciones memorables que conecten.", image: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80" },
+            { id: 4, title: "FINANZAS PARA STARTUPS", category: "Finanzas", level: "NUEVO", description: "Gestión de flujo de caja, levantamiento de capital y métricas clave para tu empresa.", image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" },
+            { id: 5, title: "DISEÑO UI/UX AVANZADO", category: "Diseño", level: "PRO", description: "Crea interfaces modernas y experiencias de usuario centradas en el humano.", image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=800&q=80" },
+            { id: 6, title: "PRODUCCIÓN MUSICAL PRO", category: "Música", level: "NUEVO", description: "Desde la teoría hasta la mezcla final. Produce tus propios temas con calidad de estudio.", image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&q=80" },
+        ];
+
+        const CATEGORIES = ["Todos", "Marketing", "Programación", "Liderazgo", "Finanzas", "Diseño", "Música"];
+        
+        let activeCategory = "Todos";
+        let searchTerm = "";
+
+        lucide.createIcons();
+
+        function renderFilters() {
+            const desktopContainer = document.getElementById('desktop-filters');
+            const mobileContainer = document.getElementById('mobile-filters-list');
+            
+            desktopContainer.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                const label = cat === "Todos" ? "Todas las áreas" : cat;
+
+                // Desktop
+                const btn = document.createElement('button');
+                btn.className = `flex items-center justify-between w-full px-4 py-3 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all duration-300 border mb-1.5 ${
+                    activeCategory === cat 
+                    ? "bg-brand-primary text-white border-brand-primary shadow-glow" 
+                    : "bg-white text-slate-700 border-slate-100 hover:border-brand-primary/30 hover:text-brand-primary"
+                }`;
+                btn.innerHTML = `<span>${label}</span> ${activeCategory === cat ? '<i data-lucide="chevron-right" class="w-3 h-3"></i>' : ''}`;
+                btn.onclick = () => setCategory(cat);
+                desktopContainer.appendChild(btn);
+
+                // Móvil
+                const mBtn = document.createElement('button');
+                mBtn.className = `flex items-center justify-between px-6 py-5 rounded-2xl text-[11px] font-bold uppercase tracking-wider transition-all ${
+                    activeCategory === cat ? "bg-brand-primary text-white shadow-glow" : "bg-slate-50 text-slate-700 border border-slate-100"
+                }`;
+                mBtn.innerHTML = `${label} ${activeCategory === cat ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}`;
+                mBtn.onclick = () => { setCategory(cat); toggleDrawer(false); };
+                mobileContainer.appendChild(mBtn);
+            });
+            lucide.createIcons();
+        }
+
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            const countLabel = document.getElementById('results-count');
+            
+            const filtered = COURSES_DATA.filter(course => {
+                const matchesCat = activeCategory === "Todos" || course.category === activeCategory;
+                const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                                     course.description.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            countLabel.innerText = `${filtered.length} cursos encontrados`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-20 text-center bg-slate-50 rounded-[2.5rem] border-2 border-dashed border-slate-200"><h3 class="text-xl font-bold text-slate-400 tracking-tight mb-2 text-center px-4">No se encontraron resultados</h3><button onclick="resetFilters()" class="text-brand-primary font-bold text-[9px] tracking-widest uppercase hover:underline">Limpiar búsqueda</button></div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(course => `
+                <div class="course-card group bg-white rounded-[1.5rem] overflow-hidden shadow-soft hover:shadow-card-hover border border-slate-50 flex flex-col h-full p-4">
+                    <div class="relative h-40 overflow-hidden rounded-xl mb-4">
+                        <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-new-anim text-white text-[7px] font-extrabold tracking-[0.1em] px-2.5 py-1 rounded-lg shadow-lg uppercase">
+                                ${course.level}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="px-1 flex-grow flex flex-col">
+                        <span class="text-[8px] font-bold text-brand-primary tracking-[0.2em] uppercase mb-1.5">
+                            ${course.category}
+                        </span>
+                        <h3 class="text-base font-extrabold text-brand-dark leading-tight mb-2.5 group-hover:text-brand-primary transition-colors uppercase tracking-tight line-clamp-2">${course.title}</h3>
+                        <p class="text-slate-500 text-[10px] font-medium leading-relaxed mb-5 italic line-clamp-3">${course.description}</p>
+                        <div class="mt-auto">
+                            <button class="btn-info-gradient w-full py-2.5 font-bold text-[8px] tracking-[0.2em] uppercase group">
+                                MÁS INFORMACIÓN <i data-lucide="arrow-right" class="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.getElementById('mobile-filter-label').innerText = cat === "Todos" ? "Todas las áreas" : cat;
+            renderFilters();
+            renderCourses();
+        }
+
+        function resetFilters() {
+            activeCategory = "Todos";
+            searchTerm = "";
+            document.getElementById('search-input').value = "";
+            setCategory("Todos");
+        }
+
+        function toggleDrawer(isOpen) {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('overlay');
+            if (isOpen) { drawer.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            else { drawer.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderCourses();
+        });
+
+        window.onload = () => { renderFilters(); renderCourses(); };
+    </script>
+
+    <!-- Script para Cursor Personalizado -->
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+
+        // Velocidad de seguimiento (0.1 a 0.2 es ideal para inercia tech)
+        const speed = 0.15;
+
+        // Actualizar posición del mouse
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // El punto pequeño es instantáneo
+            dot.style.left = `${mouseX}px`;
+            dot.style.top = `${mouseY}px`;
+
+            // Generar partículas de vez en cuando
+            if (Math.random() > 0.85) {
+                createParticle(mouseX, mouseY);
+            }
+        });
+
+        // Función para crear partículas
+        function createParticle(x, y) {
+            const p = document.createElement('div');
+            p.className = 'tech-particle';
+            const size = Math.random() * 5 + 2;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${x}px`;
+            p.style.top = `${y}px`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+
+        // Animación suave (LERP) para el aura
+        function animateCursor() {
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            
+            outlineX = outlineX + (distX * speed);
+            outlineY = outlineY + (distY * speed);
+            
+            outline.style.left = `${outlineX}px`;
+            outline.style.top = `${outlineY}px`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+
+        // Detectar elementos interactivos para cambiar el tamaño
+        function initHoverEffects() {
+            const interactiveElements = 'a, button, .interactive, input, select';
+            
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(interactiveElements)) {
+                    document.body.classList.add('cursor-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(interactiveElements)) {
+                    document.body.classList.remove('cursor-hover');
+                }
+            });
+        }
+
+        // Iniciar cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                animateCursor();
+                initHoverEffects();
+            });
+        } else {
+            animateCursor();
+            initHoverEffects();
+        }
+    </script>
+
+    <!-- Script para Menú Móvil -->
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+
+        if (btn && menu && icon) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                } else {
+                    icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

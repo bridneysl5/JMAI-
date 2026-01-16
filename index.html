@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Carrusel Cursos y Consultoría</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel para compilar JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#304c69',
+                            primary: '#116bcf',
+                            teal: '#06d0c6',
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            surface: '#334155',
+                            black: '#000000',
+                            light: '#fcfcfc',
+                        }
+                    },
+                    fontFamily: {
+                        headline: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-teal': '0 0 25px -5px rgba(6, 208, 198, 0.3)',
+                        'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
+                        'soft': '0 20px 40px -10px rgba(0, 0, 0, 0.5)',
+                        'glow': '0 0 20px rgba(17, 107, 207, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap');
+
+        /* Tipografía Corporativa y Moderna */
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+
+        /* Fondo Premium Base - Mantenido para el Banner */
+        .bg-premium {
+            background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+        }
+
+        /* Animación suave de flotación */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @media (min-width: 768px) {
+            .floating-card {
+                animation: float 6s ease-in-out infinite;
+            }
+        }
+
+        /* --- EFECTOS DE TEXTO POR TEMA --- */
+        .text-shine-blue { background: linear-gradient(to right, #bfdbfe 20%, #ffffff 40%, #bfdbfe 60%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+        .text-shine-gold { background: linear-gradient(to right, #fde68a 20%, #ffffff 40%, #fde68a 60%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+        .text-shine-green { background: linear-gradient(to right, #86efac 20%, #ffffff 40%, #86efac 60%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+        .text-shine-purple { background: linear-gradient(to right, #e9d5ff 20%, #ffffff 40%, #e9d5ff 60%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+        
+        /* Consultoría (#116bcf -> #06d0c6) */
+        .text-shine-consulting { 
+            background: linear-gradient(to right, #06d0c6 20%, #ffffff 40%, #116bcf 60%); 
+            background-size: 200% auto; 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            animation: shine 6s linear infinite; 
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* --- BOTONES POR TEMA --- */
+        .btn-blue { background: linear-gradient(90deg, #2563eb, #1d4ed8); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); transition: all 0.3s ease; }
+        .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5); }
+
+        .btn-gold { background: linear-gradient(90deg, #d97706, #b45309); box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3); transition: all 0.3s ease; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(217, 119, 6, 0.5); }
+
+        .btn-green { background: linear-gradient(90deg, #059669, #047857); box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); transition: all 0.3s ease; }
+        .btn-green:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(5, 150, 105, 0.5); }
+
+        .btn-purple { background: linear-gradient(90deg, #7c3aed, #6d28d9); box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3); transition: all 0.3s ease; }
+        .btn-purple:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(124, 58, 237, 0.5); }
+
+        .btn-consulting { 
+            background: linear-gradient(90deg, #116bcf, #06d0c6); 
+            box-shadow: 0 4px 15px rgba(6, 208, 198, 0.3); 
+            transition: all 0.3s ease; 
+        }
+        .btn-consulting:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(6, 208, 198, 0.5); }
+
+        /* --- ESTILOS ESPECÍFICOS PARA EL SLIDE 5 (HUD STYLE) --- */
+        .consulting-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid #116bcf;
+            transition: all 0.3s ease;
+        }
+        
+        .consulting-item:hover {
+            border-left-color: #06d0c6;
+            background: linear-gradient(90deg, rgba(17, 107, 207, 0.1), transparent);
+            transform: translateX(5px);
+        }
+
+        /* Transiciones del Slider */
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 0.8s ease-in-out; pointer-events: none; z-index: 10;
+            display: flex; align-items: center;
+        }
+        .slide.active { opacity: 1; pointer-events: auto; z-index: 20; }
+
+        .bg-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 0; }
+        .bg-slide.active { opacity: 0.2; }
+
+        .dot { transition: all 0.3s ease; }
+        
+        .shadow-glow {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- CONFIGURACIÓN DEL CARRUSEL INFINITO --- */
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: #f8fafc; /* Fondo claro */
+            padding: 40px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: fit-content;
+            animation: scroll-infinite 40s linear infinite;
+        }
+
+        /* Pausar al pasar el ratón */
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Estilo de la Píldora Tech */
+        .carousel-pill {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 28px;
+            margin: 0 15px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+            cursor: default;
+        }
+
+        .carousel-pill:hover {
+            transform: translateY(-5px) scale(1.03);
+            border-color: var(--theme-color);
+            box-shadow: 0 15px 30px -10px var(--shadow-color);
+        }
+
+        /* Contenedor circular del icono */
+        .tech-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-pill:hover .tech-icon-wrapper {
+            transform: rotate(10deg);
+        }
+
+        @keyframes scroll-infinite {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- ESTILOS PARA MÉTODO APTO --- */
+        .font-headline { letter-spacing: 0.05em; }
+        
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .animate-progress {
+            animation: progress 5s linear infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ESTILOS PARA SECCIÓN DE CURSOS --- */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Badge Nuevo Animado */
+        .badge-new {
+            background: #116bcf;
+            box-shadow: 0 0 0 0 rgba(17, 107, 207, 0.7);
+            animation: pulse-blue 2s infinite;
+        }
+
+        @keyframes pulse-blue {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(17, 107, 207, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(17, 107, 207, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(17, 107, 207, 0); }
+        }
+
+        .nav-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-btn:active { transform: scale(0.95); }
+
+        /* Efecto Play en Imagen */
+        .play-overlay {
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .group:hover .play-overlay {
+            opacity: 1;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        /* --- ESTILOS PARA SECCIÓN ¿POR QUÉ ELEGIRNOS? --- */
+        @keyframes ai-pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        .animate-ai-glow {
+            animation: ai-pulse 3s infinite ease-in-out;
+        }
+
+        .glass-card-why {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 76, 105, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-why:hover {
+            border-color: rgba(17, 107, 207, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* --- ESTILOS PARA SECCIÓN MASTERCLASS --- */
+        .badge-gradient {
+            background: linear-gradient(135deg, #06d0c6 0%, #116bcf 100%);
+        }
+
+        /* --- ESTILOS PARA CURSOR PERSONALIZADO --- */
+        :root {
+            --tech-blue: #116bcf;
+            --tech-cyan: #06d0c6;
+        }
+
+        /* Ocultar el cursor real en toda la página */
+        html, body {
+            cursor: none !important;
+        }
+
+        /* Punto central blanco y nítido */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Aura con degradado e inercia - Solo borde, sin fondo */
+        #cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 2px solid var(--tech-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(6, 208, 198, 0.3);
+            transition: transform 0.2s ease-out, width 0.3s, height 0.3s, opacity 0.3s, border-color 0.3s;
+        }
+        
+        /* Animación del borde con degradado usando conic-gradient */
+        #cursor-outline::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--tech-blue), var(--tech-cyan), var(--tech-blue));
+            -webkit-mask: radial-gradient(circle, transparent 18px, black 20px);
+            mask: radial-gradient(circle, transparent 18px, black 20px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Estilo de las partículas tecnológicas */
+        .tech-particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9997;
+            background: linear-gradient(45deg, var(--tech-blue), var(--tech-cyan));
+            opacity: 0.6;
+            animation: techFadeOut 0.8s forwards;
+        }
+
+        @keyframes techFadeOut {
+            to {
+                transform: scale(0) translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Estado especial cuando el usuario pasa sobre un link o botón */
+        .cursor-hover #cursor-outline {
+            width: 60px;
+            height: 60px;
+            opacity: 0.7;
+        }
+
+        .cursor-hover #cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--tech-cyan);
+        }
+
+        /* --- ESTILOS PARA NAVEGACIÓN --- */
+        :root {
+            --color-primary: #304c69; /* Azul Profundo */
+            --color-secondary: #116bcf; /* Azul Eléctrico */
+            --color-accent: #06d0c6; /* Cian Brillante */
+        }
+
+        .nav-link {
+            color: var(--color-primary);
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(6, 208, 198, 0.4);
+            filter: brightness(1.05);
+        }
+        
+        .logo-hex {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        }
+
+        .text-primary-custom { color: var(--color-primary); }
+        .text-accent-custom { color: var(--color-accent); }
+    </style>
+</head>
+<body class="m-0 p-0 overflow-x-hidden bg-white">
+
+    <!-- Cursor Personalizado -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <!-- NAVEGACIÓN -->
+    <header class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-22 py-4">
+                
+                <!-- Sección del Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="logo-hex w-12 h-12 flex items-center justify-center transition-transform group-hover:scale-105">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold text-primary-custom leading-none tracking-tight">JM AI</span>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase mt-1">Consulting</span>
+                    </div>
+                </div>
+
+                <!-- Enlaces de Navegación (Escritorio) -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Inicio</a>
+                    <a href="cursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Capacitaciones</a>
+                    <a href="masterclass.html" class="nav-link text-xs font-normal uppercase tracking-widest">Masterclass</a>
+                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Consultoría</a>
+                    <a href="recursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Recursos</a>
+                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Contacto</a>
+                </nav>
+
+                <!-- Acciones de la Derecha -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <!-- Icono Carrito -->
+                    <button class="text-primary-custom hover:text-accent-custom transition-all duration-300 transform hover:scale-110 relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-accent-custom text-[10px] font-bold text-white w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <!-- Botón Aula Virtual -->
+                    <a href="#" class="gradient-btn px-8 py-3 rounded-full text-white text-xs font-extrabold uppercase tracking-[0.15em] shadow-lg">
+                        Aula Virtual
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-primary-custom focus:outline-none">
+                        <svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-50 px-6 pt-6 pb-10 space-y-4 shadow-xl">
+            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Inicio</a>
+            <a href="cursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Capacitaciones</a>
+            <a href="masterclass.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Masterclass</a>
+            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Consultoría</a>
+            <a href="recursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Recursos</a>
+            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Contacto</a>
+            <div class="flex flex-col space-y-4 pt-6">
+                <button class="text-primary-custom font-bold uppercase tracking-widest flex items-center justify-center py-3 bg-slate-50 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Carrito (0)
+                </button>
+                <a href="#" class="gradient-btn w-full py-4 rounded-xl text-white text-sm font-extrabold uppercase tracking-widest text-center shadow-md">
+                    Aula Virtual
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- El banner mantiene su clase bg-premium -->
+    <section class="relative w-full h-[800px] md:h-[550px] bg-premium overflow-hidden flex items-center justify-center group" id="hero-slider">
+        
+        <!-- ================= FONDOS (Backgrounds) ================= -->
+        <div class="bg-slide active" id="bg-1">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-luminosity" alt="Fondo Datos">
+        </div>
+        <div class="bg-slide" id="bg-2">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-luminosity" alt="Fondo Proyectos">
+        </div>
+        <div class="bg-slide" id="bg-3">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-luminosity" alt="Fondo Calidad">
+        </div>
+        <div class="bg-slide" id="bg-4">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-luminosity" alt="Fondo Data Science">
+        </div>
+        <div class="bg-slide" id="bg-5">
+            <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-luminosity" alt="Fondo Consultoría">
+        </div>
+        
+        <!-- Overlay del Banner para mantener legibilidad sobre fondo oscuro -->
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-blue-900/60 z-0 pointer-events-none"></div>
+        <canvas id="networkCanvas" class="absolute top-0 left-0 w-full h-full z-5 opacity-20 pointer-events-none"></canvas>
+
+
+        <!-- ================= SLIDE 1: PROTECCIÓN DE DATOS ================= -->
+        <div class="slide active container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 md:gap-16 pt-20 md:pt-0" id="slide-1">
+            <div class="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/30 bg-blue-900/40 text-blue-200 text-[10px] md:text-xs font-heading font-bold mb-4 md:mb-6 backdrop-blur-sm shadow-lg">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    CONVOCATORIA 2026 ABIERTA
+                </div>
+                <h1 class="font-heading font-black text-white leading-tight mb-4 md:mb-8 tracking-tight">
+                    <span class="block text-lg md:text-xl lg:text-2xl text-blue-300 mb-1 font-medium">BOOTCAMP DE ESPECIALIZACIÓN</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-1 text-white">OFICIAL DE</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-shine-blue break-words">PROTECCIÓN DE DATOS</span>
+                </h1>
+                <div class="hidden md:flex justify-center md:justify-start w-full">
+                    <a href="curso-detalle.html" class="btn-blue px-8 py-4 text-white font-heading font-bold rounded-lg flex items-center justify-center gap-3 text-sm tracking-wide shadow-blue-500/20 w-full sm:w-auto hover:bg-blue-600 transition-transform hover:scale-105">
+                        MÁS INFORMACIÓN <i class="ph-bold ph-info"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center relative px-2 md:px-0">
+                <div class="floating-card relative bg-slate-800/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl w-full max-w-[320px] md:max-w-sm overflow-hidden mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-50"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-900/50 flex-shrink-0">
+                            <i class="ph-fill ph-shield-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-heading font-bold text-base md:text-lg leading-tight">OPD Certified</h3>
+                            <p class="text-blue-300 text-[10px] md:text-xs font-body uppercase tracking-wider mt-0.5">Programa Ejecutivo</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-32 mb-4 rounded-lg overflow-hidden relative border border-white/5 group hover:border-blue-400/30 transition-colors">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity hover:scale-105 duration-500" alt="Ciberseguridad">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute bottom-2 left-3"><span class="text-xs text-blue-200 font-body"><i class="ph-bold ph-check-circle mr-1"></i> Auditoría & Riesgos</span></div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 text-center">
+                        <p class="text-[10px] text-blue-300 uppercase tracking-wider mb-0.5">Inicio de Clases</p>
+                        <p class="text-white font-heading font-bold text-lg">15 Marzo 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 2: PMBOK ================= -->
+        <div class="slide container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 md:gap-16 pt-20 md:pt-0" id="slide-2">
+            <div class="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-400/30 bg-amber-900/40 text-amber-200 text-[10px] md:text-xs font-heading font-bold mb-4 md:mb-6 backdrop-blur-sm shadow-lg">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    NUEVA EDICIÓN 2026
+                </div>
+                <h1 class="font-heading font-black text-white leading-tight mb-4 md:mb-8 tracking-tight">
+                    <span class="block text-lg md:text-xl lg:text-2xl text-amber-300 mb-1 font-medium">CERTIFICACIÓN EXPERTA</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-1 text-white">PMBOK: GESTIÓN</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-shine-gold break-words">DE PROYECTOS</span>
+                </h1>
+                <div class="hidden md:flex justify-center md:justify-start w-full">
+                    <button class="btn-gold px-8 py-4 text-white font-heading font-bold rounded-lg flex items-center justify-center gap-3 text-sm tracking-wide shadow-amber-500/20 w-full sm:w-auto hover:bg-amber-600 transition-transform hover:scale-105">
+                        MÁS INFORMACIÓN <i class="ph-bold ph-info"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center relative px-2 md:px-0">
+                <div class="floating-card relative bg-slate-800/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl w-full max-w-[320px] md:max-w-sm overflow-hidden mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-50"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white text-2xl shadow-lg shadow-amber-900/50 flex-shrink-0">
+                            <i class="ph-fill ph-strategy"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-heading font-bold text-base md:text-lg leading-tight">Project Management</h3>
+                            <p class="text-amber-300 text-[10px] md:text-xs font-body uppercase tracking-wider mt-0.5">PMBOK 7ma Edición</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-32 mb-4 rounded-lg overflow-hidden relative border border-white/5 group hover:border-amber-400/30 transition-colors">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity hover:scale-105 duration-500" alt="Gestión de Proyectos">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute bottom-2 left-3"><span class="text-xs text-amber-200 font-body"><i class="ph-bold ph-check-circle mr-1"></i> Agile & Waterfall</span></div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 text-center">
+                        <p class="text-[10px] text-amber-300 uppercase tracking-wider mb-0.5">Inicio de Clases</p>
+                        <p class="text-white font-heading font-bold text-lg">20 Abril 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 3: ISO 9001 ================= -->
+        <div class="slide container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 md:gap-16 pt-20 md:pt-0" id="slide-3">
+            <div class="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-400/30 bg-emerald-900/40 text-emerald-200 text-[10px] md:text-xs font-heading font-bold mb-4 md:mb-6 backdrop-blur-sm shadow-lg">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    CERTIFICACIÓN CQI-IRCA
+                </div>
+                <h1 class="font-heading font-black text-white leading-tight mb-4 md:mb-8 tracking-tight">
+                    <span class="block text-lg md:text-xl lg:text-2xl text-emerald-300 mb-1 font-medium">FORMACIÓN DE AUDITORES</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-1 text-white">LÍDER ISO 9001</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-shine-green break-words">2015/2026</span>
+                </h1>
+                <div class="hidden md:flex justify-center md:justify-start w-full">
+                    <button class="btn-green px-8 py-4 text-white font-heading font-bold rounded-lg flex items-center justify-center gap-3 text-sm tracking-wide shadow-emerald-500/20 w-full sm:w-auto hover:bg-emerald-600 transition-transform hover:scale-105">
+                        MÁS INFORMACIÓN <i class="ph-bold ph-info"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center relative px-2 md:px-0">
+                <div class="floating-card relative bg-slate-800/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl w-full max-w-[320px] md:max-w-sm overflow-hidden mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-50"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-900/50 flex-shrink-0">
+                            <i class="ph-fill ph-check-square-offset"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-heading font-bold text-base md:text-lg leading-tight">Calidad Total</h3>
+                            <p class="text-emerald-300 text-[10px] md:text-xs font-body uppercase tracking-wider mt-0.5">Gestión de Procesos</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-32 mb-4 rounded-lg overflow-hidden relative border border-white/5 group hover:border-emerald-400/30 transition-colors">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity hover:scale-105 duration-500" alt="ISO Audit">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute bottom-2 left-3"><span class="text-xs text-emerald-200 font-body"><i class="ph-bold ph-check-circle mr-1"></i> Auditoría Interna</span></div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 text-center">
+                        <p class="text-[10px] text-emerald-300 uppercase tracking-wider mb-0.5">Inicio de Clases</p>
+                        <p class="text-white font-heading font-bold text-lg">10 Mayo 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 4: DATA SCIENCE ================= -->
+        <div class="slide container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 md:gap-16 pt-20 md:pt-0" id="slide-4">
+            <div class="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-violet-400/30 bg-violet-900/40 text-violet-200 text-[10px] md:text-xs font-heading font-bold mb-4 md:mb-6 backdrop-blur-sm shadow-lg">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-violet-400 animate-pulse"></span>
+                    PROGRAMA AVANZADO
+                </div>
+                <h1 class="font-heading font-black text-white leading-tight mb-4 md:mb-8 tracking-tight">
+                    <span class="block text-lg md:text-xl lg:text-2xl text-violet-300 mb-1 font-medium">MASTER PROFESIONAL EN</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-1 text-white">CIENCIA DE DATOS</span>
+                    <span class="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-shine-purple break-words">BIG DATA & IA</span>
+                </h1>
+                <div class="hidden md:flex justify-center md:justify-start w-full">
+                    <button class="btn-purple px-8 py-4 text-white font-heading font-bold rounded-lg flex items-center justify-center gap-3 text-sm tracking-wide shadow-violet-500/20 w-full sm:w-auto hover:bg-violet-600 transition-transform hover:scale-105">
+                        MÁS INFORMACIÓN <i class="ph-bold ph-info"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center relative px-2 md:px-0">
+                <div class="floating-card relative bg-slate-800/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl w-full max-w-[320px] md:max-w-sm overflow-hidden mx-auto">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-violet-400 to-transparent opacity-50"></div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-violet-800 flex items-center justify-center text-white text-2xl shadow-lg shadow-violet-900/50 flex-shrink-0">
+                            <i class="ph-fill ph-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-heading font-bold text-base md:text-lg leading-tight">Data Scientist</h3>
+                            <p class="text-violet-300 text-[10px] md:text-xs font-body uppercase tracking-wider mt-0.5">Machine Learning</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-32 mb-4 rounded-lg overflow-hidden relative border border-white/5 group hover:border-violet-400/30 transition-colors">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity hover:scale-105 duration-500" alt="Data Science">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute bottom-2 left-3"><span class="text-xs text-violet-200 font-body"><i class="ph-bold ph-check-circle mr-1"></i> Python & Analytics</span></div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 text-center">
+                        <p class="text-[10px] text-violet-300 uppercase tracking-wider mb-0.5">Inicio de Clases</p>
+                        <p class="text-white font-heading font-bold text-lg">05 Junio 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 5: CONSULTORÍA (ESTILO HUD) ================= -->
+        <div class="slide container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-start md:justify-between gap-6 md:gap-16 pt-20 md:pt-0" id="slide-5">
+            <div class="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/30 bg-blue-900/40 text-blue-200 text-[10px] md:text-xs font-heading font-bold mb-4 md:mb-6 backdrop-blur-sm shadow-lg">
+                    <span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#06d0c6] animate-pulse"></span>
+                    SOLUCIONES EMPRESARIALES
+                </div>
+                <h1 class="font-heading font-black text-white leading-tight mb-4 md:mb-8 tracking-tight">
+                    <span class="block text-base md:text-lg lg:text-xl text-gray-300 mb-1 font-medium">IMPULSA TU ORGANIZACIÓN</span>
+                    <span class="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-shine-consulting break-words">CONSULTORÍA 360°</span>
+                </h1>
+                <div class="hidden md:flex justify-center md:justify-start w-full">
+                    <button class="btn-consulting px-8 py-4 text-white font-heading font-bold rounded-lg flex items-center justify-center gap-3 text-sm tracking-wide shadow-cyan-500/20 w-full sm:w-auto hover:scale-105 transition-transform">
+                        DESCUBRIR MÁS <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 flex flex-col items-center relative px-2 md:px-0">
+                <div class="relative w-full max-w-[340px] md:max-w-md mx-auto">
+                    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#06d0c6] to-transparent mb-4 opacity-50"></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Transformación Digital</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Gestión por Procesos</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">BPM</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Sistemas de Gestión ISO</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Data Analytics</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Gestión de Riesgos</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Gestión de Proyectos</div>
+                        <div class="consulting-item p-3 text-[10px] md:text-xs text-white font-body rounded-r-md">Gestión del Conocimiento</div>
+                    </div>
+                    <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-[#116bcf] to-transparent mt-4 opacity-50"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CONTROLES DE NAVEGACIÓN ================= -->
+        <div class="absolute bottom-6 left-0 w-full flex justify-center gap-3 z-30">
+            <button onclick="changeSlide(0)" class="dot w-3 h-3 rounded-full bg-white opacity-100 shadow-glow cursor-pointer hover:scale-125" aria-label="Slide 1"></button>
+            <button onclick="changeSlide(1)" class="dot w-3 h-3 rounded-full bg-white opacity-40 cursor-pointer hover:scale-125" aria-label="Slide 2"></button>
+            <button onclick="changeSlide(2)" class="dot w-3 h-3 rounded-full bg-white opacity-40 cursor-pointer hover:scale-125" aria-label="Slide 3"></button>
+            <button onclick="changeSlide(3)" class="dot w-3 h-3 rounded-full bg-white opacity-40 cursor-pointer hover:scale-125" aria-label="Slide 4"></button>
+            <button onclick="changeSlide(4)" class="dot w-3 h-3 rounded-full bg-white opacity-40 cursor-pointer hover:scale-125" aria-label="Slide 5"></button>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN DE ÁREAS (CARRUSEL) -->
+    <section class="carousel-container">
+        <div class="carousel-track" id="areas-track">
+            <!-- Los elementos se generan con JavaScript para el bucle infinito -->
+        </div>
+    </section>
+
+    <!-- SECCIÓN MÉTODO APTO -->
+    <section class="w-full bg-white py-12 md:py-20 px-4 md:px-12 flex items-center justify-center">
+        <div class="relative w-full max-w-6xl rounded-[3rem] overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.2)] bg-slate-950 border border-slate-200/5">
+            
+            <!-- IMAGEN DE FONDO -->
+            <div class="absolute inset-0 z-0">
+                <img 
+                    src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070" 
+                    alt="Tecnología Avanzada" 
+                    class="w-full h-full object-cover object-center opacity-40 scale-110"
+                >
+                <!-- Overlays -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0a101f] via-[#0a101f]/95 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a101f] via-transparent to-transparent opacity-80"></div>
+                
+                <!-- Luces decorativas -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[120px] opacity-40 bg-brand-primary"></div>
+                <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-[120px] opacity-30 bg-brand-teal"></div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="relative z-10 px-6 py-12 md:px-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- LADO IZQUIERDO -->
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border bg-brand-teal/10 border-brand-teal/30">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-brand-teal"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-teal"></span>
+                            </span>
+                            <h4 class="font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs text-brand-teal">
+                                Nuestra Propuesta de Valor
+                            </h4>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row md:items-end gap-4">
+                            <h2 class="text-white text-5xl md:text-7xl font-headline leading-[0.9]">
+                                Método <span class="text-brand-primary">APTO</span>
+                            </h2>
+                            
+                            <!-- Versión pequeña del 95% para móvil -->
+                            <div class="lg:hidden flex items-center space-x-3 bg-white/5 border border-white/10 rounded-2xl p-3 w-fit">
+                                <span class="text-3xl font-headline text-white leading-none">95%</span>
+                                <div class="text-[9px] uppercase font-bold text-brand-teal leading-tight">Retención <br> Garantizada</div>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-lg md:text-xl font-medium max-w-lg">
+                            Aprende haciendo, valida y aplícalo en tu trabajo.
+                        </p>
+                    </div>
+
+                    <!-- SELECTOR APTO -->
+                    <div class="space-y-6">
+                        <div class="flex space-x-3 md:space-x-4" id="step-buttons">
+                            <button onclick="setStep(0)" class="step-btn w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center font-headline text-2xl transition-all duration-500 relative overflow-hidden bg-brand-primary text-white scale-110 shadow-[0_0_25px_rgba(17,107,207,0.5)]">
+                                <span class="relative z-10">A</span>
+                                <div class="progress-bar absolute bottom-0 left-0 h-1 bg-white/40 w-full">
+                                    <div class="h-full bg-white animate-progress"></div>
+                                </div>
+                            </button>
+                            <button onclick="setStep(1)" class="step-btn w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center font-headline text-2xl transition-all duration-500 relative overflow-hidden bg-white/5 text-slate-600 border border-white/10 hover:bg-white/10">
+                                <span class="relative z-10">P</span>
+                                <div class="progress-bar absolute bottom-0 left-0 h-1 bg-white/40 w-full hidden">
+                                    <div class="h-full bg-white"></div>
+                                </div>
+                            </button>
+                            <button onclick="setStep(2)" class="step-btn w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center font-headline text-2xl transition-all duration-500 relative overflow-hidden bg-white/5 text-slate-600 border border-white/10 hover:bg-white/10">
+                                <span class="relative z-10">T</span>
+                                <div class="progress-bar absolute bottom-0 left-0 h-1 bg-white/40 w-full hidden">
+                                    <div class="h-full bg-white"></div>
+                                </div>
+                            </button>
+                            <button onclick="setStep(3)" class="step-btn w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center font-headline text-2xl transition-all duration-500 relative overflow-hidden bg-white/5 text-slate-600 border border-white/10 hover:bg-white/10">
+                                <span class="relative z-10">O</span>
+                                <div class="progress-bar absolute bottom-0 left-0 h-1 bg-white/40 w-full hidden">
+                                    <div class="h-full bg-white"></div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- CAJA DE TEXTO DINÁMICA -->
+                        <div class="backdrop-blur-md border border-white/10 rounded-3xl p-8 min-h-[220px] shadow-2xl bg-slate-800/70" id="step-content-container">
+                            <div id="content-0" class="step-content active">
+                                <h3 class="text-white text-2xl font-bold mb-1">Aprende (con contexto)</h3>
+                                <p class="text-sm font-bold mb-4 uppercase tracking-widest text-brand-teal">Conceptos claros con casos reales</p>
+                                <p class="text-slate-200 leading-relaxed text-base md:text-lg">Entiende lo esencial con ejemplos reales de la industria y un temario claro. Desde el día 1 sabes qué harás, para qué sirve y cómo se aplica en tu trabajo.</p>
+                            </div>
+                            <div id="content-1" class="step-content">
+                                <h3 class="text-white text-2xl font-bold mb-1">Practica (con guía)</h3>
+                                <p class="text-sm font-bold mb-4 uppercase tracking-widest text-brand-teal">Proyectos guiados listos para aplicar</p>
+                                <p class="text-slate-200 leading-relaxed text-base md:text-lg">Pasa de saber a saber hacer. Trabajas en proyectos guiados y, cuando aplica, usas laboratorios/sandbox y simuladores seguros.</p>
+                            </div>
+                            <div id="content-2" class="step-content">
+                                <h3 class="text-white text-2xl font-bold mb-1">Testea (y mejora)</h3>
+                                <p class="text-sm font-bold mb-4 uppercase tracking-widest text-brand-teal">Retos + feedback que acelera</p>
+                                <p class="text-slate-200 leading-relaxed text-base md:text-lg">Mide lo que aprendiste resolviendo retos prácticos. Recibes feedback accionable para cerrar brechas rápido.</p>
+                            </div>
+                            <div id="content-3" class="step-content">
+                                <h3 class="text-white text-2xl font-bold mb-1">Opera (y crece)</h3>
+                                <p class="text-sm font-bold mb-4 uppercase tracking-widest text-brand-teal">Certifica, conéctate y sigue creciendo</p>
+                                <p class="text-slate-200 leading-relaxed text-base md:text-lg">Lleva lo aprendido al trabajo real. Obtén certificación, entra a la comunidad y accede a recursos actualizados.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BENEFICIOS -->
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-6">
+                        <div class="flex items-center space-x-3 text-slate-300 group">
+                            <i class="fa-solid fa-bolt text-brand-teal group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs md:text-sm font-semibold tracking-tight">Flexibilidad Radical</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-300 group">
+                            <i class="fa-solid fa-robot text-brand-teal group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs md:text-sm font-semibold tracking-tight">Un Bot por curso (IA 24/7)</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-300 group">
+                            <i class="fa-solid fa-bullseye text-brand-teal group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs md:text-sm font-semibold tracking-tight">Foco en Habilidades</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-300 group">
+                            <i class="fa-solid fa-globe text-brand-teal group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs md:text-sm font-semibold tracking-tight">Visión Global</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LADO DERECHO (Solo escritorio) -->
+                <div class="hidden lg:flex relative justify-center items-center lg:justify-end">
+                    <div class="relative group">
+                        <!-- Brillo -->
+                        <div class="absolute -inset-10 rounded-full blur-[80px] opacity-20 bg-brand-primary animate-pulse transition-all duration-1000 group-hover:opacity-40"></div>
+                        
+                        <!-- Tarjeta 95% -->
+                        <div class="relative glass-card border border-white/10 rounded-[3.5rem] p-12 md:p-20 text-center w-72 md:w-[420px] shadow-[0_35px_60px_-15px_rgba(0,0,0,0.6)] transition-all duration-700 hover:scale-105">
+                            <div class="space-y-4">
+                                <span class="block text-[10rem] md:text-[14rem] font-headline text-white leading-none tracking-tighter drop-shadow-[0_15px_15px_rgba(0,0,0,0.8)]">
+                                    95%
+                                </span>
+                                <div class="space-y-2">
+                                    <p class="text-2xl md:text-4xl font-headline uppercase tracking-[0.2em] text-brand-teal">
+                                        Retención
+                                    </p>
+                                    <p class="text-slate-400 text-sm md:text-base font-medium max-w-[220px] mx-auto leading-tight">
+                                        Garantizada bajo el <br/> <strong class="text-white">modelo APTO</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Decoración corners -->
+                            <div class="absolute top-12 left-12 w-6 h-6 border-t-2 border-l-2 opacity-30 border-brand-teal"></div>
+                            <div class="absolute bottom-12 right-12 w-6 h-6 border-b-2 border-r-2 opacity-30 border-brand-teal"></div>
+                        </div>
+
+                        <!-- Bot Flotante -->
+                        <div class="absolute -top-10 -right-4 p-5 rounded-2xl border border-white/10 backdrop-blur-xl shadow-2xl animate-bounce bg-brand-card">
+                            <i class="fa-solid fa-robot text-brand-teal text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TOP NUEVOS LANZAMIENTOS -->
+    <section class="relative z-10 py-16 bg-brand-bg">
+        
+        <!-- Fondo -->
+        <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+            <div class="absolute top-0 right-0 w-[50vw] h-[50vw] bg-brand-primary/5 rotate-45 blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
+            <div class="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-brand-teal/5 rotate-12 blur-3xl transform -translate-x-1/4 translate-y-1/4"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10">
+
+            <!-- ENCABEZADO ESTILO MASTERCLASS (Centrado en móvil, alineado en desktop) -->
+            <div class="mb-10 flex flex-col md:flex-row items-center md:items-end justify-between gap-6 border-b border-brand-surface pb-6">
+                <div class="max-w-3xl relative text-center md:text-left">
+                    <div class="absolute -left-5 top-2 w-1 h-10 bg-brand-teal hidden md:block shadow-[0_0_15px_rgba(6,208,198,0.5)]"></div>
+                    
+                    <h1 class="text-5xl md:text-6xl font-headline text-white leading-[0.9]">
+                        Top Nuevos <br>
+                        <span class="text-brand-primary text-3xl md:text-4xl block mt-1 drop-shadow-lg">Lanzamientos</span>
+                    </h1>
+                </div>
+                
+                <!-- Controles (Ahora circulares: rounded-full) -->
+                <div class="hidden md:flex gap-3">
+                    <button onclick="moveCarousel('left')" class="nav-btn w-12 h-12 rounded-full bg-brand-surface text-slate-300 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors shadow-lg">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    <button onclick="moveCarousel('right')" class="nav-btn w-12 h-12 rounded-full bg-brand-surface text-slate-300 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors shadow-lg">
+                        <i class="fa-solid fa-chevron-right text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARRUSEL DE CURSOS -->
+            <div id="course-track" class="flex overflow-x-auto gap-6 pb-12 snap-x snap-mandatory hide-scrollbar pt-4">
+
+                <!-- CURSO 1 -->
+                <article class="min-w-[280px] md:min-w-[320px] snap-center bg-brand-card rounded-2xl shadow-lg hover:shadow-card-hover transition-all duration-300 group flex flex-col relative border border-brand-surface/50 overflow-hidden">
+                    
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Curso 1" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        
+                        <div class="absolute inset-0 play-overlay flex items-center justify-center">
+                            <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center shadow-glow-teal transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-100">
+                                <i class="fa-solid fa-play text-brand-bg ml-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute top-3 left-3 badge-new text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-md shadow-lg flex items-center gap-1">
+                            NUEVO
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col">
+                        <!-- Categoría sola -->
+                        <div class="mb-3 text-xs">
+                            <span class="text-brand-primary font-semibold tracking-wider">MARKETING</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight group-hover:text-brand-teal transition-colors">
+                            Growth Marketing: De 0 a 100
+                        </h3>
+                        
+                        <p class="text-slate-400 text-xs mb-6 line-clamp-2">
+                            Domina las métricas, funnels y experimentos para escalar cualquier negocio digital.
+                        </p>
+
+                        <a href="curso-detalle.html" class="mt-auto w-full py-2.5 rounded-lg border border-brand-surface text-white font-bold text-xs hover:bg-brand-surface hover:text-brand-teal transition-all flex items-center justify-center gap-2 group/btn">
+                            VER TEMARIO
+                            <i class="fa-solid fa-arrow-right opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CURSO 2 -->
+                <article class="min-w-[280px] md:min-w-[320px] snap-center bg-brand-card rounded-2xl shadow-lg hover:shadow-card-hover transition-all duration-300 group flex flex-col relative border border-brand-surface/50 overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Curso 2" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 play-overlay flex items-center justify-center">
+                            <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center shadow-glow-teal transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-100">
+                                <i class="fa-solid fa-play text-brand-bg ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 badge-new text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-md shadow-lg flex items-center gap-1">
+                            NUEVO
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="mb-3 text-xs">
+                            <span class="text-brand-primary font-semibold tracking-wider">PROGRAMACIÓN</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight group-hover:text-brand-teal transition-colors">
+                            Python para Data Science
+                        </h3>
+                        
+                        <p class="text-slate-400 text-xs mb-6 line-clamp-2">
+                            Aprende a analizar datos, crear visualizaciones y modelos predictivos desde cero.
+                        </p>
+
+                        <a href="curso-detalle.html" class="mt-auto w-full py-2.5 rounded-lg border border-brand-surface text-white font-bold text-xs hover:bg-brand-surface hover:text-brand-teal transition-all flex items-center justify-center gap-2 group/btn">
+                            VER TEMARIO
+                            <i class="fa-solid fa-arrow-right opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CURSO 3 -->
+                <article class="min-w-[280px] md:min-w-[320px] snap-center bg-brand-card rounded-2xl shadow-lg hover:shadow-card-hover transition-all duration-300 group flex flex-col relative border border-brand-surface/50 overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Curso 3" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 play-overlay flex items-center justify-center">
+                            <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center shadow-glow-teal transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-100">
+                                <i class="fa-solid fa-play text-brand-bg ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 badge-new text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-md shadow-lg flex items-center gap-1">
+                            NUEVO
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="mb-3 text-xs">
+                            <span class="text-brand-primary font-semibold tracking-wider">LIDERAZGO</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight group-hover:text-brand-teal transition-colors">
+                            Hablar en Público con Impacto
+                        </h3>
+                        
+                        <p class="text-slate-400 text-xs mb-6 line-clamp-2">
+                            Técnicas de oratoria y storytelling para presentaciones ejecutivas memorables.
+                        </p>
+
+                        <a href="curso-detalle.html" class="mt-auto w-full py-2.5 rounded-lg border border-brand-surface text-white font-bold text-xs hover:bg-brand-surface hover:text-brand-teal transition-all flex items-center justify-center gap-2 group/btn">
+                            VER TEMARIO
+                            <i class="fa-solid fa-arrow-right opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CURSO 4 -->
+                <article class="min-w-[280px] md:min-w-[320px] snap-center bg-brand-card rounded-2xl shadow-lg hover:shadow-card-hover transition-all duration-300 group flex flex-col relative border border-brand-surface/50 overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Curso 4" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 play-overlay flex items-center justify-center">
+                            <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center shadow-glow-teal transform scale-0 group-hover:scale-100 transition-transform duration-300 delay-100">
+                                <i class="fa-solid fa-play text-brand-bg ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 badge-new text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-md shadow-lg flex items-center gap-1">
+                            NUEVO
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="mb-3 text-xs">
+                            <span class="text-brand-primary font-semibold tracking-wider">FINANZAS</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight group-hover:text-brand-teal transition-colors">
+                            Finanzas para Startups
+                        </h3>
+                        
+                        <p class="text-slate-400 text-xs mb-6 line-clamp-2">
+                            Gestión de flujo de caja, levantamiento de capital y métricas clave.
+                        </p>
+
+                        <a href="curso-detalle.html" class="mt-auto w-full py-2.5 rounded-lg border border-brand-surface text-white font-bold text-xs hover:bg-brand-surface hover:text-brand-teal transition-all flex items-center justify-center gap-2 group/btn">
+                            VER TEMARIO
+                            <i class="fa-solid fa-arrow-right opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Controles Móvil -->
+            <div class="flex md:hidden justify-center gap-6 mt-4">
+                <button onclick="moveCarousel('left')" class="nav-btn w-10 h-10 rounded-full border border-brand-surface bg-brand-card text-white flex items-center justify-center active:bg-brand-teal active:text-brand-bg shadow-sm">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="moveCarousel('right')" class="nav-btn w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center shadow-lg active:scale-95">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN ¿POR QUÉ ELEGIRNOS? -->
+    <section class="relative py-12 md:py-16 px-6 md:px-10 overflow-hidden bg-[#fcfcfc]">
+        
+        <!-- Fondo Decorativo -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute top-[-10%] right-0 w-[35rem] h-[35rem] bg-brand-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-[25rem] h-[25rem] bg-brand-teal/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            
+            <!-- Cabecera de Impacto - Ajuste Responsivo de Alineación -->
+            <div class="relative mb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-6 text-left">
+                <div class="max-w-2xl relative">
+                    <!-- Barra lateral estilo Masterclass -->
+                    <div class="absolute -left-6 top-2 w-1 h-16 bg-brand-teal hidden md:block"></div>
+                    
+                    <h2 class="text-6xl md:text-7xl font-headline text-brand-dark leading-[0.9] uppercase">
+                        ¿Por qué <br /> 
+                        <span class="text-brand-primary text-4xl md:text-5xl block mt-1">elegirnos?</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Grid de Nodos -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
+                
+                <!-- Nodo 01: Flexibilidad -->
+                <article class="md:col-span-4 group relative">
+                    <div class="h-full glass-card-why rounded-[32px] p-8">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-primary flex items-center justify-center text-white mb-6 shadow-lg shadow-brand-primary/20">
+                            <i data-lucide="infinity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-3xl font-headline mb-3 text-brand-dark uppercase">Flexibilidad Radical</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed font-medium font-sans">
+                            Tu ritmo es nuestra métrica. Adaptamos la arquitectura del curso a tu vida, permitiendo una evolución sin fricciones.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Nodo 02: AI BOT -->
+                <article class="md:col-span-4 group relative">
+                    <div class="h-full glass-card-why bg-white rounded-[32px] p-8 border-brand-teal/20 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-brand-teal/10 rounded-full blur-2xl animate-ai-glow"></div>
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-brand-teal/30 flex items-center justify-center text-brand-teal mb-6 shadow-inner">
+                            <i data-lucide="bot" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <h3 class="text-3xl font-headline mb-3 text-brand-dark uppercase">Un Bot por curso</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed font-medium font-sans">
+                            Inteligencia Artificial dedicada 24/7. Un asistente experto entrenado específicamente para guiarte en cada lección.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2">
+                            <div class="w-1.5 h-1.5 bg-brand-teal rounded-full animate-pulse"></div>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-brand-teal/60 italic font-sans">Asistente Activo</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nodo 03: Habilidades -->
+                <article class="md:col-span-4 group relative">
+                    <div class="h-full bg-brand-black rounded-[32px] p-8 text-white shadow-xl overflow-hidden relative transition-all duration-400">
+                        <div class="relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/10 flex items-center justify-center mb-6">
+                                <i data-lucide="target" class="w-5 h-5 text-brand-teal"></i>
+                            </div>
+                            <h3 class="text-3xl font-headline mb-3 text-white uppercase">Foco en Habilidades</h3>
+                            <p class="text-slate-300 text-xs leading-relaxed font-medium font-sans">
+                                Construimos capacidades tangibles. Nuestro modelo se enfoca en el desarrollo real de las competencias que demanda el futuro.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nodo 04: Experiencias inmersivas -->
+                <article class="md:col-span-8 group relative">
+                    <div class="h-full glass-card-why rounded-[40px] p-8 md:p-10 flex flex-col justify-center">
+                        <div class="mb-10">
+                            <div class="w-12 h-12 rounded-xl bg-brand-primary/5 flex items-center justify-center text-brand-primary mb-6">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-4xl md:text-5xl font-headline mb-4 text-brand-dark uppercase">Experiencias inmersivas</h3>
+                            <p class="text-slate-500 text-sm md:text-base font-medium font-sans max-w-2xl leading-relaxed">
+                                Trascendemos lo convencional con metodologías transformadoras que garantizan una retención profunda del aprendizaje.
+                            </p>
+                        </div>
+                        
+                        <!-- Lista de Recursos -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Item 01 -->
+                            <div class="flex items-center gap-3 p-4 rounded-3xl bg-brand-light border border-brand-dark/5 transition-all hover:bg-white hover:border-brand-primary/30 hover:shadow-md">
+                                <div class="w-10 h-10 flex-shrink-0 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-[10px] md:text-[11px] font-bold text-brand-dark uppercase font-sans leading-tight">Resumen de sesión</span>
+                            </div>
+                            
+                            <!-- Item 02 -->
+                            <div class="flex items-center gap-3 p-4 rounded-3xl bg-brand-light border border-brand-dark/5 transition-all hover:bg-white hover:border-brand-primary/30 hover:shadow-md">
+                                <div class="w-10 h-10 flex-shrink-0 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-[10px] md:text-[11px] font-bold text-brand-dark uppercase font-sans leading-tight">Podcast de sesión</span>
+                            </div>
+
+                            <!-- Item 03 -->
+                            <div class="flex items-center gap-3 p-4 rounded-3xl bg-brand-light border border-brand-dark/5 transition-all hover:bg-white hover:border-brand-primary/30 hover:shadow-md">
+                                <div class="w-10 h-10 flex-shrink-0 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                                    <i data-lucide="image" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-[10px] md:text-[11px] font-bold text-brand-dark uppercase font-sans leading-tight">Infografía de sesión</span>
+                            </div>
+
+                            <!-- Item 04 -->
+                            <div class="flex items-center gap-3 p-4 rounded-3xl bg-brand-teal/5 border border-brand-teal/20 transition-all hover:bg-white hover:border-brand-teal/50 hover:shadow-md">
+                                <div class="w-10 h-10 flex-shrink-0 rounded-2xl bg-brand-teal/20 flex items-center justify-center text-brand-teal">
+                                    <i data-lucide="library" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-[10px] md:text-[11px] font-bold text-brand-dark uppercase font-sans leading-tight italic">Recursos Premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nodo 05: Plana Docente -->
+                <article class="md:col-span-4 group relative">
+                    <div class="h-full bg-gradient-to-br from-brand-dark to-brand-black rounded-[40px] p-8 md:p-10 text-white flex flex-col justify-between overflow-hidden relative transition-all duration-400 hover:-translate-y-1 shadow-xl">
+                        <div class="relative z-10">
+                            <i data-lucide="globe" class="w-8 h-8 mb-6 text-brand-teal opacity-80"></i>
+                            <h3 class="text-3xl font-headline mb-4 leading-none text-white uppercase">Visión Global que inspira</h3>
+                            <p class="text-white/60 text-xs font-medium font-sans leading-relaxed">
+                                Aprende de mentes brillantes con trayectoria e experiencia en los mercados internacionales más exigentes.
+                            </p>
+                        </div>
+                        <div class="mt-8 flex justify-end items-center relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-white text-brand-dark flex items-center justify-center shadow-lg">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MASTERCLASS EVENTS -->
+    <section class="relative z-10 py-12 md:py-16 bg-brand-bg">
+        
+        <!-- Elementos decorativos de fondo (Más brillantes en dark mode) -->
+        <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-[10%] right-0 w-[35rem] h-[35rem] bg-brand-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-[25rem] h-[25rem] bg-brand-teal/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <!-- CONTENEDOR -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10">
+
+            <!-- ENCABEZADO -->
+            <div class="mb-8 flex flex-col md:flex-row items-end justify-between gap-6">
+                <div class="max-w-2xl relative">
+                    <div class="absolute -left-5 top-2 w-1 h-10 bg-brand-teal hidden md:block shadow-[0_0_15px_rgba(6,208,198,0.5)]"></div>
+                    
+                    <h1 class="text-5xl md:text-6xl font-headline text-white leading-[0.9]">
+                        Masterclass <br>
+                        <span class="text-brand-primary text-3xl md:text-4xl block mt-1 drop-shadow-lg">con Certificación</span>
+                    </h1>
+                </div>
+                
+                <!-- Controles Desktop -->
+                <div class="hidden md:flex gap-3">
+                    <button onclick="moveMasterclassCarousel('left')" class="nav-btn w-10 h-10 rounded-full border border-white/20 bg-brand-card flex items-center justify-center hover:bg-brand-teal hover:text-brand-bg hover:border-brand-teal transition-colors text-white">
+                        <i class="fa-solid fa-arrow-left text-base"></i>
+                    </button>
+                    <button onclick="moveMasterclassCarousel('right')" class="nav-btn w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center shadow-lg hover:bg-white hover:text-brand-primary transition-colors">
+                        <i class="fa-solid fa-arrow-right text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARRUSEL -->
+            <div id="carousel-track" class="flex overflow-x-auto gap-6 pb-10 snap-x snap-mandatory hide-scrollbar pt-2">
+
+                <!-- CARD 1 -->
+                <article class="min-w-[280px] md:min-w-[340px] snap-center bg-brand-card rounded-[1.5rem] p-2.5 shadow-soft hover:shadow-glow transition-all duration-500 group flex flex-col relative top-0 hover:-top-1 border border-white/5">
+                    <div class="relative h-52 rounded-[1.25rem] overflow-hidden mb-4 group-hover:brightness-110 transition-all">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Imagen Masterclass" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-bg/90 via-brand-bg/20 to-transparent opacity-90"></div>
+                        <div class="absolute top-3 left-3 badge-gradient text-white text-[9px] font-bold tracking-wider px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
+                            <i class="fa-solid fa-gift"></i> CERTIFICADO GRATIS
+                        </div>
+                        <div class="absolute bottom-3 left-3 flex flex-col gap-2">
+                            <div class="flex items-center gap-2 backdrop-blur-sm bg-brand-bg/40 p-1 pr-3 rounded-full border border-white/10 w-max">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-full border-2 border-brand-card object-cover" alt="Carlos">
+                                <div class="text-white leading-tight">
+                                    <p class="font-bold text-xs">Carlos M.</p>
+                                    <p class="text-[9px] opacity-70 font-light">Estratega Digital</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 backdrop-blur-sm bg-brand-bg/40 p-1 pr-3 rounded-full border border-white/10 w-max">
+                                <img src="https://images.unsplash.com/photo-1573496359-701422814c68?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-full border-2 border-brand-card object-cover" alt="Ana">
+                                <div class="text-white leading-tight">
+                                    <p class="font-bold text-xs">Ana R.</p>
+                                    <p class="text-[9px] opacity-70 font-light">Líder Agile</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2 pb-2 flex-grow flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                             <div class="flex items-center gap-1.5 text-brand-teal font-bold text-[10px] bg-brand-teal/10 px-2 py-0.5 rounded border border-brand-teal/20">
+                                <i class="fa-solid fa-video"></i> ZOOM
+                             </div>
+                             <div class="text-slate-400 text-[10px] font-semibold">
+                                Jue 24 Oct • 18:00
+                             </div>
+                        </div>
+                        <h3 class="text-2xl font-headline text-white mb-2 leading-[0.9] group-hover:text-brand-teal transition-colors">
+                            Liderazgo Disruptivo
+                        </h3>
+                        <p class="text-slate-400 text-xs font-medium mb-4 line-clamp-2">
+                            Aprende a gestionar equipos remotos y liderar en tiempos de incertidumbre.
+                        </p>
+                        <button class="mt-auto w-full py-2.5 rounded-lg bg-white text-brand-bg font-bold text-xs tracking-wide shadow-lg hover:bg-brand-primary hover:text-white hover:shadow-brand-primary/30 transform transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                            INSCRIBIRME AHORA 
+                            <i class="fa-solid fa-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- CARD 2 -->
+                <article class="min-w-[280px] md:min-w-[340px] snap-center bg-brand-card rounded-[1.5rem] p-2.5 shadow-soft hover:shadow-glow transition-all duration-500 group flex flex-col relative top-0 hover:-top-1 border border-white/5">
+                    <div class="relative h-52 rounded-[1.25rem] overflow-hidden mb-4 group-hover:brightness-110 transition-all">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Finanzas" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-bg/90 via-brand-bg/20 to-transparent opacity-90"></div>
+                        <div class="absolute top-3 left-3 badge-gradient text-white text-[9px] font-bold tracking-wider px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
+                            <i class="fa-solid fa-gift"></i> CERTIFICADO GRATIS
+                        </div>
+                        <div class="absolute bottom-3 left-3 flex flex-col gap-2">
+                            <div class="flex items-center gap-2 backdrop-blur-sm bg-brand-bg/40 p-1 pr-3 rounded-full border border-white/10 w-max">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-full border-2 border-brand-card object-cover" alt="David">
+                                <div class="text-white leading-tight">
+                                    <p class="font-bold text-xs">David S.</p>
+                                    <p class="text-[9px] opacity-70 font-light">CFO Senior</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 backdrop-blur-sm bg-brand-bg/40 p-1 pr-3 rounded-full border border-white/10 w-max">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-full border-2 border-brand-card object-cover" alt="Sarah">
+                                <div class="text-white leading-tight">
+                                    <p class="font-bold text-xs">Sarah J.</p>
+                                    <p class="text-[9px] opacity-70 font-light">Auditora</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2 pb-2 flex-grow flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                             <div class="flex items-center gap-1.5 text-brand-teal font-bold text-[10px] bg-brand-teal/10 px-2 py-0.5 rounded border border-brand-teal/20">
+                                <i class="fa-solid fa-video"></i> ZOOM
+                             </div>
+                             <div class="text-slate-400 text-[10px] font-semibold">
+                                Sáb 26 Oct • 10:00
+                             </div>
+                        </div>
+                        <h3 class="text-2xl font-headline text-white mb-2 leading-[0.9] group-hover:text-brand-teal transition-colors">
+                            Finanzas Estratégicas
+                        </h3>
+                        <p class="text-slate-400 text-xs font-medium mb-4 line-clamp-2">
+                            Domina los números de tu negocio. Finanzas para no financieros.
+                        </p>
+                        <button class="mt-auto w-full py-2.5 rounded-lg bg-white text-brand-bg font-bold text-xs tracking-wide shadow-lg hover:bg-brand-primary hover:text-white hover:shadow-brand-primary/30 transform transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                            INSCRIBIRME AHORA 
+                            <i class="fa-solid fa-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- CARD 3 -->
+                <article class="min-w-[280px] md:min-w-[340px] snap-center bg-brand-card rounded-[1.5rem] p-2.5 shadow-soft hover:shadow-glow transition-all duration-500 group flex flex-col relative top-0 hover:-top-1 border border-white/5">
+                    <div class="relative h-52 rounded-[1.25rem] overflow-hidden mb-4 group-hover:brightness-110 transition-all">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="IA" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-bg/90 via-brand-bg/20 to-transparent opacity-90"></div>
+                        <div class="absolute top-3 left-3 badge-gradient text-white text-[9px] font-bold tracking-wider px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
+                            <i class="fa-solid fa-gift"></i> CERTIFICADO GRATIS
+                        </div>
+                        <div class="absolute bottom-3 left-3 flex flex-col gap-2">
+                            <div class="flex items-center gap-2 backdrop-blur-sm bg-brand-bg/40 p-1 pr-3 rounded-full border border-white/10 w-max">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-full border-2 border-brand-card object-cover" alt="Miguel">
+                                    <div class="absolute -bottom-1 -right-1 bg-brand-teal w-3.5 h-3.5 rounded-full flex items-center justify-center border border-white text-[7px] text-white">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="text-white leading-tight">
+                                    <p class="font-bold text-xs">Dr. Miguel A.</p>
+                                    <p class="text-[9px] opacity-70 font-light">CEO TechGlobal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2 pb-2 flex-grow flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                             <div class="flex items-center gap-1.5 text-brand-teal font-bold text-[10px] bg-brand-teal/10 px-2 py-0.5 rounded border border-brand-teal/20">
+                                <i class="fa-solid fa-video"></i> ZOOM
+                             </div>
+                             <div class="text-slate-400 text-[10px] font-semibold">
+                                Lun 28 Oct • 19:30
+                             </div>
+                        </div>
+                        <h3 class="text-2xl font-headline text-white mb-2 leading-[0.9] group-hover:text-brand-teal transition-colors">
+                            IA para Negocios
+                        </h3>
+                        <p class="text-slate-400 text-xs font-medium mb-4 line-clamp-2">
+                            Implementa Inteligencia Artificial y automatiza tus procesos de venta.
+                        </p>
+                        <button class="mt-auto w-full py-2.5 rounded-lg bg-white text-brand-bg font-bold text-xs tracking-wide shadow-lg hover:bg-brand-primary hover:text-white hover:shadow-brand-primary/30 transform transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                            INSCRIBIRME AHORA 
+                            <i class="fa-solid fa-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Controles Móvil -->
+            <div class="flex md:hidden justify-center gap-6 mt-4">
+                <button onclick="moveMasterclassCarousel('left')" class="nav-btn w-10 h-10 rounded-full border border-white/20 bg-brand-card text-white flex items-center justify-center active:bg-brand-teal active:text-brand-bg shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button onclick="moveMasterclassCarousel('right')" class="nav-btn w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center shadow-lg active:scale-95">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios-section" class="relative z-10 bg-white">
+        <div id="servicios-root"></div>
+    </section>
+
+    <!-- Fondo principal blanco después del banner -->
+    <main class="w-full bg-white">
+        <!-- Aquí puedes añadir el contenido real de tu página sin textos de prueba -->
+    </main>
+
+    <script>
+        // --- LOGICA DEL CARRUSEL ---
+        let currentSlide = 0;
+        const totalSlides = 5; 
+        const intervalTime = 5000;
+        let slideInterval;
+
+        function updateSlider() {
+            document.querySelectorAll('.slide').forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+
+            document.querySelectorAll('.bg-slide').forEach((bg, idx) => {
+                bg.classList.toggle('active', idx === currentSlide);
+            });
+
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                if(idx === currentSlide) {
+                    dot.style.opacity = '1';
+                    dot.classList.add('shadow-glow');
+                } else {
+                    dot.style.opacity = '0.4';
+                    dot.classList.remove('shadow-glow');
+                }
+            });
+        }
+
+        function changeSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetTimer();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, intervalTime);
+        }
+
+        slideInterval = setInterval(nextSlide, intervalTime);
+
+        // --- LOGICA DEL CANVAS (FONDO DE RED) ---
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, nodes = [];
+
+        function resize() {
+            width = canvas.width = canvas.parentElement.offsetWidth;
+            height = canvas.height = canvas.parentElement.offsetHeight;
+        }
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.3; 
+                this.vy = (Math.random() - 0.5) * 0.3;
+                this.size = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+                ctx.fill();
+            }
+        }
+
+        function initNodes() {
+            nodes = [];
+            const count = window.innerWidth < 768 ? 25 : 50;
+            for (let i = 0; i < count; i++) nodes.push(new Node());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            nodes.forEach((node, i) => {
+                node.update();
+                node.draw();
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = node.x - nodes[j].x;
+                    const dy = node.y - nodes[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    const limit = 150;
+                    if (dist < limit) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - dist/limit)})`;
+                        ctx.moveTo(node.x, node.y);
+                        ctx.lineTo(node.x, node.y); // Fallback fix
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = () => {
+            resize();
+            initNodes();
+            animate();
+        };
+
+        window.onresize = () => {
+            resize();
+            initNodes();
+        };
+
+        // --- LOGICA DEL CARRUSEL DE ÁREAS ---
+        const areas = [
+            { nombre: "Transformación Digital", icono: "ph-duotone ph-rocket-launch", color: "#3b82f6" },
+            { nombre: "Gestión por Procesos", icono: "ph-duotone ph-circuitry", color: "#10b981" },
+            { nombre: "Gestión de Procesos de Negocios (BPM)", icono: "ph-duotone ph-git-merge", color: "#06b6d4" },
+            { nombre: "Sistemas de Gestión ISO", icono: "ph-duotone ph-shield-check", color: "#64748b" },
+            { nombre: "Data Analytics", icono: "ph-duotone ph-chart-polar", color: "#8b5cf6" },
+            { nombre: "Gestión de Riesgos", icono: "ph-duotone ph-warning-octagon", color: "#ef4444" },
+            { nombre: "Gestión de Proyectos", icono: "ph-duotone ph-kanban", color: "#f59e0b" },
+            { nombre: "Gestión del Conocimiento", icono: "ph-duotone ph-brain", color: "#6366f1" }
+        ];
+
+        function renderCarousel() {
+            const track = document.getElementById('areas-track');
+            if (!track) return;
+            
+            // Duplicamos la lista para crear el efecto visual de bucle infinito sin saltos
+            const displayList = [...areas, ...areas];
+            
+            track.innerHTML = displayList.map(area => `
+                <div class="carousel-pill group" style="--theme-color: ${area.color}; --shadow-color: ${area.color}44">
+                    <div class="tech-icon-wrapper" style="background-color: ${area.color}15; color: ${area.color}">
+                        <i class="${area.icono} text-2xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-slate-700 text-sm md:text-base tracking-tight">
+                        ${area.nombre}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar el carrusel al cargar la página
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderCarousel);
+        } else {
+            renderCarousel();
+        }
+
+        // --- LOGICA DEL MÉTODO APTO ---
+        let currentStep = 0;
+        const totalSteps = 4;
+        let interval;
+
+        function setStep(index) {
+            currentStep = index;
+            updateUI();
+            resetInterval();
+        }
+
+        function updateUI() {
+            // Actualizar botones
+            const buttons = document.querySelectorAll('.step-btn');
+            buttons.forEach((btn, i) => {
+                const progressBar = btn.querySelector('.progress-bar');
+                const progressInner = progressBar.querySelector('div');
+
+                if (i === currentStep) {
+                    btn.classList.remove('bg-white/5', 'text-slate-600', 'border-white/10');
+                    btn.classList.add('bg-brand-primary', 'text-white', 'scale-110', 'shadow-[0_0_25px_rgba(17,107,207,0.5)]', 'border-transparent');
+                    progressBar.classList.remove('hidden');
+                    progressInner.classList.add('animate-progress');
+                } else {
+                    btn.classList.add('bg-white/5', 'text-slate-600', 'border-white/10');
+                    btn.classList.remove('bg-brand-primary', 'text-white', 'scale-110', 'shadow-[0_0_25px_rgba(17,107,207,0.5)]', 'border-transparent');
+                    progressBar.classList.add('hidden');
+                    progressInner.classList.remove('animate-progress');
+                }
+            });
+
+            // Actualizar contenidos
+            const contents = document.querySelectorAll('.step-content');
+            contents.forEach((content, i) => {
+                if (i === currentStep) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        function startInterval() {
+            interval = setInterval(() => {
+                currentStep = (currentStep + 1) % totalSteps;
+                updateUI();
+            }, 5000);
+        }
+
+        function resetInterval() {
+            clearInterval(interval);
+            startInterval();
+        }
+
+        // Iniciar el método APTO cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startInterval);
+        } else {
+            startInterval();
+        }
+
+        // --- LOGICA DEL CARRUSEL DE CURSOS ---
+        function moveCarousel(direction) {
+            const track = document.getElementById('course-track');
+            if (!track) return;
+            
+            const card = track.querySelector('article');
+            const cardWidth = card ? card.offsetWidth : 300;
+            const gap = 24; 
+            const scrollAmount = cardWidth + gap;
+
+            if (direction === 'left') {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // --- LOGICA DEL CARRUSEL DE MASTERCLASS ---
+        function moveMasterclassCarousel(direction) {
+            const track = document.getElementById('carousel-track');
+            if (!track) return;
+            
+            const card = track.querySelector('article');
+            const cardWidth = card ? card.offsetWidth : 300;
+            const gap = 24; 
+            const scrollAmount = cardWidth + gap;
+
+            if (direction === 'left') {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // --- INICIALIZAR ICONOS DE LUCIDE ---
+        if (typeof lucide !== 'undefined') {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    lucide.createIcons();
+                });
+            } else {
+                lucide.createIcons();
+            }
+        }
+    </script>
+
+    <!-- SCRIPT REACT PARA SECCIÓN SERVICIOS -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- DEFINICIÓN DE ICONOS (Lucide Replicas - Estilo Fino) ---
+        const IconBase = ({ size, strokeWidth = 1.5, children, ...props }) => (
+            React.createElement('svg', {
+                xmlns: "http://www.w3.org/2000/svg",
+                width: size,
+                height: size,
+                viewBox: "0 0 24 24",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: strokeWidth,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                ...props
+            }, children)
+        );
+
+        const Monitor = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('rect', { width: "20", height: "14", x: "2", y: "3", rx: "2" }),
+                React.createElement('line', { x1: "8", x2: "16", y1: "21", y2: "21" }),
+                React.createElement('line', { x1: "12", x2: "12", y1: "17", y2: "21" })
+            )
+        );
+
+        const Settings = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.47a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" }),
+                React.createElement('circle', { cx: "12", cy: "12", r: "3" })
+            )
+        );
+
+        const Workflow = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('rect', { width: "8", height: "8", x: "3", y: "3", rx: "2" }),
+                React.createElement('path', { d: "M7 11v4a2 2 0 0 0 2 2h4" }),
+                React.createElement('rect', { width: "8", height: "8", x: "13", y: "13", rx: "2" })
+            )
+        );
+
+        const Award = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('circle', { cx: "12", cy: "8", r: "7" }),
+                React.createElement('polyline', { points: "8.21 13.89 7 23 12 20 17 23 15.79 13.88" })
+            )
+        );
+
+        const BarChart3 = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "M3 3v18h18" }),
+                React.createElement('path', { d: "M18 17V9" }),
+                React.createElement('path', { d: "M13 17V5" }),
+                React.createElement('path', { d: "M8 17v-3" })
+            )
+        );
+
+        const ShieldAlert = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" }),
+                React.createElement('path', { d: "M12 8v4" }),
+                React.createElement('path', { d: "M12 16h.01" })
+            )
+        );
+
+        const CalendarCheck = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('rect', { width: "18", height: "18", x: "3", y: "4", rx: "2", ry: "2" }),
+                React.createElement('line', { x1: "16", x2: "16", y1: "2", y2: "6" }),
+                React.createElement('line', { x1: "8", x2: "8", y1: "2", y2: "6" }),
+                React.createElement('line', { x1: "3", x2: "21", y1: "10", y2: "10" }),
+                React.createElement('path', { d: "m9 16 2 2 4-4" })
+            )
+        );
+
+        const BookOpen = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" }),
+                React.createElement('path', { d: "M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" })
+            )
+        );
+
+        const Plus = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "M5 12h14" }),
+                React.createElement('path', { d: "M12 5v14" })
+            )
+        );
+
+        const ChevronRight = (props) => (
+            React.createElement(IconBase, props,
+                React.createElement('path', { d: "m9 18 6-6-6-6" })
+            )
+        );
+
+        // --- DATOS ---
+        const services = [
+          {
+            id: 1,
+            title: "Transformación Digital",
+            description: "Guiamos a su organización en el camino hacia la digitalización integrando tecnologías disruptivas.",
+            icon: Monitor,
+          },
+          {
+            id: 2,
+            title: "Gestión por Procesos",
+            description: "Analizamos, diseñamos y optimizamos los procesos organizacionales para mejorar la eficiencia y reducir costos.",
+            icon: Settings,
+          },
+          {
+            id: 3,
+            title: "Gestión de Procesos de Negocios (BPM)",
+            description: "Optimizamos el rendimiento de su organización mediante la gestión eficiente de procesos de negocio.",
+            icon: Workflow, 
+          },
+          {
+            id: 4,
+            title: "Sistemas de Gestión ISO",
+            description: "Diseñamos e implementamos sistemas de gestión integrados basados en estándares internacionales.",
+            icon: Award,
+          },
+          {
+            id: 5,
+            title: "Data Analytics",
+            description: "Transformamos datos en información valiosa para la toma de decisiones estratégicas con técnicas avanzadas.",
+            icon: BarChart3,
+          },
+          {
+            id: 6,
+            title: "Gestión de Riesgos",
+            description: "Identificamos, evaluamos y mitigamos los riesgos operacionales y estratégicos de su organización.",
+            icon: ShieldAlert,
+          },
+          {
+            id: 7,
+            title: "Gestión de Proyectos",
+            description: "Aseguramos que sus iniciativas se ejecuten de manera eficiente cumpliendo con plazos y objetivos.",
+            icon: CalendarCheck,
+          },
+          {
+            id: 8,
+            title: "Gestión de Conocimiento",
+            description: "Implementamos sistemas para identificar, organizar y aprovechar el conocimiento como activo intangible valioso.",
+            icon: BookOpen,
+          },
+        ];
+
+        function App() {
+          const [activeIndex, setActiveIndex] = useState(0);
+          const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+          // Listener para resize
+          useEffect(() => {
+            const handleResize = () => setWindowWidth(window.innerWidth);
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+          }, []);
+
+          // Efecto para la rotación automática
+          useEffect(() => {
+            const interval = setInterval(() => {
+              setActiveIndex((currentIndex) => (currentIndex + 1) % services.length);
+            }, 5000);
+            return () => clearInterval(interval);
+          }, []);
+
+          const handleIconClick = (index) => {
+            setActiveIndex(index);
+          };
+
+          const isMobile = windowWidth < 768;
+
+          // Función auxiliar para calcular distancia circular
+          const getCircularDistance = (index, active, total) => {
+            let diff = (index - active + total) % total;
+            if (diff > total / 2) diff -= total;
+            return diff;
+          };
+
+          const getPositionStyles = (index) => {
+            const total = services.length;
+            const diff = getCircularDistance(index, activeIndex, total);
+            
+            const radius = isMobile ? 120 : 300; 
+            const xStep = isMobile ? 80 : 140; 
+            const yStep = isMobile ? 12 : 40;
+            
+            const isActive = diff === 0;
+            
+            return {
+              transform: `translateX(${diff * xStep}px) translateY(${Math.abs(diff) * yStep}px) scale(${isActive ? (isMobile ? 1.1 : 1.2) : 0.9})`,
+              zIndex: isActive ? 10 : 5 - Math.abs(diff),
+              opacity: Math.abs(diff) > 1 ? 0 : 1,
+              transition: 'all 0.5s ease-out',
+              left: '50%',
+              top: '0',
+            };
+          };
+
+          const activeService = services[activeIndex];
+
+          return React.createElement('div', {
+            className: "min-h-screen bg-white font-sans text-[#304c69] overflow-hidden relative selection:bg-[#06d0c6] selection:text-white"
+          },
+            React.createElement('div', {
+              className: "absolute inset-0 overflow-hidden pointer-events-none z-0"
+            },
+              React.createElement('div', { className: "absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-[#06d0c6] opacity-[0.08] blur-[120px]" }),
+              React.createElement('div', { className: "absolute top-[20%] -right-[15%] w-[45%] h-[45%] rounded-full bg-[#116bcf] opacity-[0.08] blur-[120px]" }),
+              React.createElement('div', { className: "absolute -bottom-[20%] left-[20%] w-[60%] h-[40%] rounded-full bg-[#304c69] opacity-[0.05] blur-[100px]" })
+            ),
+            React.createElement('div', {
+              className: "max-w-6xl mx-auto px-4 py-16 text-center relative z-10 font-body"
+            },
+              React.createElement('div', { className: "mb-20" },
+                React.createElement('h2', {
+                  className: "text-5xl md:text-8xl font-headline text-black mb-4 leading-[0.9]"
+                }, React.createElement('span', {
+                  className: "text-3xl md:text-5xl block mb-2"
+                }, "NUESTRAS"), React.createElement('span', {
+                  className: "text-[#116bcf] text-5xl md:text-8xl block drop-shadow-sm"
+                }, "CONSULTORÍAS")),
+                React.createElement('p', {
+                  className: "max-w-2xl mx-auto text-[#304c69]/70 text-sm md:text-base leading-relaxed"
+                }, "Soluciones avanzadas para transformar y optimizar sus procesos de negocio.")
+              ),
+              React.createElement('div', {
+                className: "relative h-[450px] md:h-[500px] w-full flex justify-center"
+              },
+                React.createElement('div', {
+                  className: "absolute top-12 left-1/2 -translate-x-1/2 w-[320px] md:w-[700px] h-[300px] md:h-[700px] border-2 border-dashed border-[#06d0c6]/40 rounded-full z-0 pointer-events-none",
+                  style: { clipPath: 'polygon(0 0, 100% 0, 100% 40%, 0 40%)' }
+                }),
+                React.createElement('div', {
+                  className: "absolute top-0 w-full h-32 flex justify-center items-center z-20"
+                },
+                  services.map((service, index) => {
+                    const diff = getCircularDistance(index, activeIndex, services.length);
+                    if (Math.abs(diff) > 2) return null;
+
+                    const style = getPositionStyles(index);
+                    const isActive = index === activeIndex;
+                    const IconComponent = service.icon;
+
+                    const iconSize = isMobile 
+                      ? (isActive ? 32 : 24) 
+                      : (isActive ? 48 : 32);
+
+                    return React.createElement('button', {
+                      key: service.id,
+                      onClick: () => handleIconClick(index),
+                      className: `absolute flex items-center justify-center rounded-full shadow-lg border-2 md:border-4 transition-all duration-500 cursor-pointer group ${isActive ? 'w-20 h-20 md:w-24 md:h-24 bg-white border-[#116bcf] text-[#116bcf] shadow-[#116bcf]/30' : 'w-12 h-12 md:w-16 md:h-16 bg-[#116bcf] border-white text-white hover:bg-[#06d0c6]'}`,
+                      style: {
+                        ...style,
+                        marginLeft: isActive ? (isMobile ? '-2.5rem' : '-3rem') : (isMobile ? '-1.5rem' : '-2rem'),
+                      }
+                    },
+                      React.createElement('div', {
+                        className: `transition-transform duration-500 ${isActive ? 'scale-110' : 'scale-100'}`
+                      }, React.createElement(IconComponent, { size: iconSize, strokeWidth: 1.5 })),
+                      !isActive && !isMobile && Math.abs(diff) <= 1 && React.createElement('div', {
+                        className: "absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-semibold text-[#304c69] whitespace-nowrap"
+                      }, service.title)
+                    );
+                  })
+                ),
+                React.createElement('div', {
+                  className: "absolute top-40 md:top-48 w-full flex flex-col items-center justify-center transition-all duration-500 animate-in fade-in slide-in-from-bottom-4"
+                },
+                  React.createElement('h3', {
+                    className: "text-xl md:text-2xl font-bold text-black mb-4 px-2"
+                  }, activeService.title),
+                  React.createElement('div', {
+                    className: "w-16 h-1 bg-[#06d0c6] mb-6 rounded-full"
+                  }),
+                  React.createElement('p', {
+                    className: "max-w-md text-[#304c69] mb-8 leading-relaxed px-6 text-sm md:text-base"
+                  }, activeService.description),
+                  React.createElement('button', {
+                    className: "group bg-[#116bcf] hover:bg-[#06d0c6] text-white font-semibold py-3 px-8 rounded-full shadow-lg shadow-[#116bcf]/30 transition-all flex items-center gap-2"
+                  }, "Leer Más", React.createElement('span', {
+                    className: "bg-white/20 rounded-full p-1 group-hover:translate-x-1 transition-transform"
+                  }, React.createElement(ChevronRight, { size: 16 })))
+                ),
+                React.createElement('div', {
+                  className: "hidden md:flex absolute right-0 top-20 flex-col items-center gap-2 animate-pulse"
+                },
+                  React.createElement('button', {
+                    className: "w-12 h-12 rounded-full border-2 border-[#116bcf]/20 flex items-center justify-center text-[#116bcf] hover:text-[#06d0c6] hover:border-[#06d0c6] transition-colors"
+                  }, React.createElement(Plus, { size: 24 })),
+                  React.createElement('span', {
+                    className: "text-xs font-semibold text-[#116bcf] uppercase tracking-wider -rotate-90 origin-center translate-y-8"
+                  }, "Más Servicios")
+                )
+              )
+            )
+          );
+        }
+
+        // Inicializar cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const root = ReactDOM.createRoot(document.getElementById('servicios-root'));
+                root.render(React.createElement(App));
+            });
+        } else {
+            const root = ReactDOM.createRoot(document.getElementById('servicios-root'));
+            root.render(React.createElement(App));
+        }
+    </script>
+
+    <!-- Script para Cursor Personalizado -->
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+
+        // Velocidad de seguimiento (0.1 a 0.2 es ideal para inercia tech)
+        const speed = 0.15;
+
+        // Actualizar posición del mouse
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // El punto pequeño es instantáneo
+            dot.style.left = `${mouseX}px`;
+            dot.style.top = `${mouseY}px`;
+
+            // Generar partículas de vez en cuando
+            if (Math.random() > 0.85) {
+                createParticle(mouseX, mouseY);
+            }
+        });
+
+        // Función para crear partículas
+        function createParticle(x, y) {
+            const p = document.createElement('div');
+            p.className = 'tech-particle';
+            const size = Math.random() * 5 + 2;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${x}px`;
+            p.style.top = `${y}px`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+
+        // Animación suave (LERP) para el aura
+        function animateCursor() {
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            
+            outlineX = outlineX + (distX * speed);
+            outlineY = outlineY + (distY * speed);
+            
+            outline.style.left = `${outlineX}px`;
+            outline.style.top = `${outlineY}px`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+
+        // Detectar elementos interactivos para cambiar el tamaño
+        function initHoverEffects() {
+            const interactiveElements = 'a, button, .interactive, input, select';
+            
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(interactiveElements)) {
+                    document.body.classList.add('cursor-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(interactiveElements)) {
+                    document.body.classList.remove('cursor-hover');
+                }
+            });
+        }
+
+        // Iniciar cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                animateCursor();
+                initHoverEffects();
+            });
+        } else {
+            animateCursor();
+            initHoverEffects();
+        }
+    </script>
+
+    <!-- Script para Menú Móvil -->
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+
+        if (btn && menu && icon) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                } else {
+                    icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
