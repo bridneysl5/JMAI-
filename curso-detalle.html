@@ -3,931 +3,608 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Especialización Pro - Gestión Ágil</title>
+    <title>Curso Especialización OPD | Protección de Datos</title>
+    
+    <!-- 1. Estilos y Fuentes -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        /* Tipografía Corporativa Montserrat - Pesos optimizados */
-        body { font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
-        
-        .hero-banner {
-            position: relative;
-            background-color: #020617;
-            height: 420px; 
-        }
-        
-        .hero-image {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            opacity: 0.6;
-            filter: contrast(1.1) brightness(0.8);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, rgba(15, 23, 42, 0.9) 0%, rgba(17, 107, 207, 0.25) 60%, rgba(6, 208, 198, 0.1) 100%);
-            z-index: 1;
-        }
-
-        .text-shadow-premium {
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-        }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 30px -10px rgba(17, 107, 207, 0.15);
-        }
-
-        /* Acordeón compacto */
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .accordion-item.active .accordion-content {
-            max-height: 600px; 
-            padding-bottom: 1.5rem;
-        }
-        .accordion-item.active .chevron-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Modales */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        .modal.active { display: flex; }
-        .modal-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(6px);
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(1deg); }
-            50% { transform: translateY(-8px) rotate(0deg); }
-            100% { transform: translateY(0px) rotate(1deg); }
-        }
-        .float-animation { animation: float 5s ease-in-out infinite; }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #116bcf; border-radius: 10px; }
-
-        .text-brand-gradient {
-            background: linear-gradient(to right, #116bcf, #06d0c6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            line-height: 1.3;
-        }
-
-        .benefit-icon-bg {
-            background: linear-gradient(135deg, rgba(17, 107, 207, 0.12) 0%, rgba(6, 208, 198, 0.12) 100%);
-        }
-
-        /* Estilo unificado para títulos de sección */
-        .section-title {
-            font-size: 1.5rem; /* text-2xl */
-            font-weight: 600; /* font-semibold */
-            color: #0f172a; /* text-slate-900 */
-            margin-bottom: 1.5rem; /* mb-6 */
-            display: flex;
-            align-items: center;
-            gap: 0.75rem; /* gap-3 */
-            letter-spacing: -0.025em; /* tracking-tight */
-        }
-        
-        @media (max-width: 768px) {
-            .section-title { font-size: 1.25rem; }
-        }
-
-        /* Animación para los botones flotantes móviles */
-        .floating-cta-scale {
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-        }
-
-        /* --- ESTILOS PARA CURSOR PERSONALIZADO --- */
-        :root {
-            --tech-blue: #116bcf;
-            --tech-cyan: #06d0c6;
-        }
-
-        /* Ocultar el cursor real en toda la página */
-        html, body {
-            cursor: none !important;
-        }
-
-        /* Punto central blanco y nítido */
-        #cursor-dot {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 8px;
-            height: 8px;
-            background-color: white;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-        }
-
-        /* Aura con degradado e inercia - Solo borde, sin fondo */
-        #cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 40px;
-            height: 40px;
-            background: transparent;
-            border: 2px solid var(--tech-cyan);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9998;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 15px rgba(6, 208, 198, 0.3);
-            transition: transform 0.2s ease-out, width 0.3s, height 0.3s, opacity 0.3s, border-color 0.3s;
-        }
-        
-        /* Animación del borde con degradado usando conic-gradient */
-        #cursor-outline::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--tech-blue), var(--tech-cyan), var(--tech-blue));
-            -webkit-mask: radial-gradient(circle, transparent 18px, black 20px);
-            mask: radial-gradient(circle, transparent 18px, black 20px);
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        /* Estilo de las partículas tecnológicas */
-        .tech-particle {
-            position: fixed;
-            pointer-events: none;
-            border-radius: 50%;
-            z-index: 9997;
-            background: linear-gradient(45deg, var(--tech-blue), var(--tech-cyan));
-            opacity: 0.6;
-            animation: techFadeOut 0.8s forwards;
-        }
-
-        @keyframes techFadeOut {
-            to {
-                transform: scale(0) translateY(-20px);
-                opacity: 0;
-            }
-        }
-
-        /* Estado especial cuando el usuario pasa sobre un link o botón */
-        .cursor-hover #cursor-outline {
-            width: 60px;
-            height: 60px;
-            opacity: 0.7;
-        }
-
-        .cursor-hover #cursor-dot {
-            width: 4px;
-            height: 4px;
-            background-color: var(--tech-cyan);
-        }
-
-        /* --- ESTILOS PARA NAVEGACIÓN --- */
-        :root {
-            --color-primary: #304c69; /* Azul Profundo */
-            --color-secondary: #116bcf; /* Azul Eléctrico */
-            --color-accent: #06d0c6; /* Cian Brillante */
-        }
-
-        .nav-link {
-            color: var(--color-primary);
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 3px;
-            bottom: -6px;
-            left: 0;
-            background-color: var(--color-accent);
-            transition: width 0.3s ease;
-            border-radius: 2px;
-        }
-
-        .nav-link:hover {
-            color: var(--color-secondary);
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .gradient-btn {
-            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .gradient-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(6, 208, 198, 0.4);
-            filter: brightness(1.05);
-        }
-        
-        .logo-hex {
-            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-        }
-
-        .text-primary-custom { color: var(--color-primary); }
-        .text-accent-custom { color: var(--color-accent); }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-900 font-normal">
-
-    <!-- Cursor Personalizado -->
-    <div id="cursor-dot"></div>
-    <div id="cursor-outline"></div>
-
-    <!-- NAVEGACIÓN -->
-    <header class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-22 py-4">
-                
-                <!-- Sección del Logo -->
-                <div class="flex items-center space-x-3 cursor-pointer group">
-                    <div class="logo-hex w-12 h-12 flex items-center justify-center transition-transform group-hover:scale-105">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-2xl font-extrabold text-primary-custom leading-none tracking-tight">JM AI</span>
-                        <span class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase mt-1">Consulting</span>
-                    </div>
-                </div>
-
-                <!-- Enlaces de Navegación (Escritorio) -->
-                <nav class="hidden lg:flex space-x-10">
-                    <a href="index.html" class="nav-link text-xs font-normal uppercase tracking-widest">Inicio</a>
-                    <a href="cursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Capacitaciones</a>
-                    <a href="masterclass.html" class="nav-link text-xs font-normal uppercase tracking-widest">Masterclass</a>
-                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Consultoría</a>
-                    <a href="recursos.html" class="nav-link text-xs font-normal uppercase tracking-widest">Recursos</a>
-                    <a href="#" class="nav-link text-xs font-normal uppercase tracking-widest">Contacto</a>
-                </nav>
-
-                <!-- Acciones de la Derecha -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <!-- Icono Carrito -->
-                    <button class="text-primary-custom hover:text-accent-custom transition-all duration-300 transform hover:scale-110 relative">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        <span class="absolute -top-1 -right-1 bg-accent-custom text-[10px] font-bold text-white w-4 h-4 rounded-full flex items-center justify-center">0</span>
-                    </button>
-                    
-                    <!-- Botón Aula Virtual -->
-                    <a href="#" class="gradient-btn px-8 py-3 rounded-full text-white text-xs font-extrabold uppercase tracking-[0.15em] shadow-lg">
-                        Aula Virtual
-                    </a>
-                </div>
-
-                <!-- Botón Menú Móvil -->
-                <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-button" class="text-primary-custom focus:outline-none">
-                        <svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Menú Móvil -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-50 px-6 pt-6 pb-10 space-y-4 shadow-xl">
-            <a href="index.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Inicio</a>
-            <a href="cursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Capacitaciones</a>
-            <a href="masterclass.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Masterclass</a>
-            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Consultoría</a>
-            <a href="recursos.html" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Recursos</a>
-            <a href="#" class="block text-sm font-normal text-primary-custom uppercase tracking-widest py-3 border-b border-slate-50">Contacto</a>
-            <div class="flex flex-col space-y-4 pt-6">
-                <button class="text-primary-custom font-bold uppercase tracking-widest flex items-center justify-center py-3 bg-slate-50 rounded-xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                    Carrito (0)
-                </button>
-                <a href="#" class="gradient-btn w-full py-4 rounded-xl text-white text-sm font-extrabold uppercase tracking-widest text-center shadow-md">
-                    Aula Virtual
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Banner Premium Compacto -->
-    <section class="hero-banner relative overflow-hidden flex items-center">
-        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" 
-             alt="[Image of equipo trabajando]" 
-             class="hero-image">
-        
-        <div class="hero-overlay"></div>
-        <canvas id="networkCanvas" class="absolute inset-0 z-2 opacity-40 pointer-events-none"></canvas>
-
-        <div class="container mx-auto px-6 lg:px-12 relative z-10">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-blue-900/40 text-white text-[9px] md:text-xs font-semibold mb-4 backdrop-blur-md shadow-lg">
-                    <span class="w-2 h-2 rounded-full bg-[#06d0c6] animate-pulse shadow-[0_0_8px_#06d0c6]"></span>
-                    CONVOCATORIA 2026 ABIERTA
-                </div>
-                
-                <h1 class="text-4xl lg:text-6xl font-semibold text-white mb-4 leading-tight tracking-tight text-shadow-premium">
-                    Gestión de <br><span class="text-brand-gradient">Proyectos Ágiles</span>
-                </h1>
-                
-                <p class="text-lg text-slate-200 mb-6 max-w-xl font-normal leading-relaxed text-shadow-premium opacity-90">
-                    Domina las metodologías que impulsan el éxito empresarial moderno con una visión global de alto impacto.
-                </p>
-
-                <div class="flex flex-wrap gap-3">
-                    <div class="glass px-4 py-2 rounded-2xl flex items-center gap-3 text-white text-sm">
-                        <i data-lucide="monitor" class="w-4 h-4 text-[#06d0c6]"></i>
-                        <span>En Vivo</span>
-                    </div>
-                    <div class="glass px-4 py-2 rounded-2xl flex items-center gap-3 text-white text-sm">
-                        <i data-lucide="clock" class="w-4 h-4 text-[#116bcf]"></i>
-                        <span>40 Horas</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <main class="container mx-auto px-6 lg:px-12 py-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            <!-- Columna Izquierda: Información -->
-            <div class="lg:col-span-8 space-y-12">
-                
-                <!-- 1. Descripción -->
-                <section id="descripcion">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-1 bg-[#116bcf] rounded-full"></div>
-                        <h2 class="text-[#116bcf] text-2xl font-semibold uppercase tracking-tight">Descripción del Curso</h2>
-                    </div>
-                    <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm leading-relaxed">
-                        <p class="text-slate-600 font-normal text-sm md:text-base">
-                            Este programa integral proporciona una inmersión profunda en las metodologías y el cambio de mentalidad necesario para gestionar proyectos con éxito. Transitaremos desde los fundamentos esenciales hasta las estrategias avanzadas de escalamiento organizacional.
-                        </p>
-                    </div>
-                </section>
-
-                <!-- 2. Qué voy a aprender -->
-                <section id="aprendizajes">
-                    <h2 class="section-title">
-                        <i data-lucide="sparkles" class="text-[#06d0c6] w-6 h-6"></i>
-                        ¿Qué voy a aprender?
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-6 bg-white rounded-2xl border-l-4 border-[#116bcf] shadow-sm flex gap-4 card-hover">
-                            <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center shrink-0 text-[#116bcf]">
-                                <i data-lucide="zap" class="w-5 h-5"></i>
-                            </div>
-                            <p class="text-slate-500 text-sm font-medium leading-snug">Mentalidad Ágil para resolver problemas complejos con eficiencia.</p>
-                        </div>
-                        <div class="p-6 bg-white rounded-2xl border-l-4 border-[#06d0c6] shadow-sm flex gap-4 card-hover">
-                            <div class="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center shrink-0 text-[#06d0c6]">
-                                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
-                            </div>
-                            <p class="text-slate-500 text-sm font-medium leading-snug">Dominio avanzado de Scrum, Kanban y diseño de métricas de valor.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. A quién va dirigido -->
-                <section id="dirigido" class="bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden">
-                    <h2 class="section-title !text-[#06d0c6] italic">
-                        <i data-lucide="target" class="w-6 h-6"></i>
-                        ¿A quién va dirigido?
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-                        <div class="flex items-start gap-3 p-4 bg-white/5 rounded-2xl border border-white/10">
-                            <i data-lucide="user-check" class="text-[#06d0c6] w-4 h-4 mt-1"></i>
-                            <p class="text-white/70 text-xs md:text-sm">Líderes y Project Managers buscando migrar a enfoques adaptativos modernos.</p>
-                        </div>
-                        <div class="flex items-start gap-3 p-4 bg-white/5 rounded-2xl border border-white/10">
-                            <i data-lucide="rocket" class="text-[#06d0c6] w-4 h-4 mt-1"></i>
-                            <p class="text-white/70 text-xs md:text-sm">Emprendedores que necesiten agilizar su entrega de valor.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. Beneficios -->
-                <section id="beneficios">
-                    <h2 class="section-title">
-                        <i data-lucide="gift" class="text-[#116bcf] w-6 h-6"></i>
-                        Beneficios Exclusivos
-                    </h2>
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-[#116bcf]">
-                                <i data-lucide="file-check-2" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight">Resumen de sesión</h4>
-                        </div>
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-[#06d0c6]">
-                                <i data-lucide="headphones" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight">Podcast de sesión</h4>
-                        </div>
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-amber-500">
-                                <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight">Infografía de sesión</h4>
-                        </div>
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-[#116bcf]">
-                                <i data-lucide="box" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight">Plantillas & Apps Toolkit</h4>
-                        </div>
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-[#06d0c6]">
-                                <i data-lucide="bot" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight">Un Bot para guiarte</h4>
-                        </div>
-                        <div class="p-5 bg-white border border-slate-100 rounded-2xl text-center card-hover flex flex-col items-center justify-center gap-3">
-                            <div class="w-12 h-12 rounded-full benefit-icon-bg flex items-center justify-center text-[#116bcf]">
-                                <i data-lucide="layers" class="w-6 h-6"></i>
-                            </div>
-                            <h4 class="font-semibold text-slate-800 text-[10px] uppercase leading-tight text-[#116bcf]">Recursos Premium</h4>
-                        </div>
-                    </div>
-                    <!-- Beneficio Destacado: Docentes Especializados -->
-                    <div class="p-6 bg-gradient-to-br from-white to-blue-50 border border-blue-100 rounded-3xl flex items-center gap-5 card-hover">
-                        <div class="w-12 h-12 bg-[#116bcf] rounded-2xl flex items-center justify-center shrink-0 shadow-lg text-white">
-                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-slate-800 text-xs uppercase tracking-widest">Docentes Especializados</h4>
-                            <p class="text-[11px] text-slate-600 mt-1 leading-normal font-medium">Aprende de mentes brillantes con trayectoria y experiencia en los mercados internacionales más exigentes.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. Estructura Curricular -->
-                <section id="curricula">
-                    <h2 class="section-title uppercase !tracking-tighter">
-                        <i data-lucide="book-open" class="text-[#116bcf] w-6 h-6"></i>
-                        Estructura Curricular
-                    </h2>
-                    <div class="space-y-3">
-                        <div class="accordion-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-                            <button class="accordion-header w-full p-5 flex items-center justify-between text-left group">
-                                <div class="flex items-center gap-4">
-                                    <span class="w-10 h-10 rounded-xl bg-[#116bcf] flex items-center justify-center font-semibold text-white text-sm">01</span>
-                                    <h3 class="text-base md:text-lg font-semibold text-slate-800">Inmersión y Mentalidad Ágil</h3>
-                                </div>
-                                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-[#116bcf] transition-transform"></i>
-                            </button>
-                            <div class="accordion-content px-5 md:px-16">
-                                <ul class="space-y-2 pt-2 border-t border-slate-50 text-sm text-slate-600 font-medium">
-                                    <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-[#06d0c6]"></i> Historia y cambio organizacional.</li>
-                                    <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-[#06d0c6]"></i> El Manifiesto Ágil y sus 12 principios.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="accordion-item bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
-                            <button class="accordion-header w-full p-5 flex items-center justify-between text-left group">
-                                <div class="flex items-center gap-4">
-                                    <span class="w-10 h-10 rounded-xl bg-[#06d0c6] flex items-center justify-center font-semibold text-white text-sm">02</span>
-                                    <h3 class="text-base md:text-lg font-semibold text-slate-800">El Framework Scrum</h3>
-                                </div>
-                                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-[#06d0c6] transition-transform"></i>
-                            </button>
-                            <div class="accordion-content px-5 md:px-16">
-                                <ul class="space-y-2 pt-2 border-t border-slate-50 text-sm text-slate-600 font-medium">
-                                    <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-[#116bcf]"></i> Roles, eventos y artefactos avanzados.</li>
-                                    <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-[#116bcf]"></i> Planificación centrada en el valor.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 6. Plana Docente -->
-                <section id="docentes">
-                    <h2 class="section-title">
-                        <i data-lucide="users" class="text-[#116bcf] w-6 h-6"></i>
-                        Plana Docente
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div onclick="openModal('docente1')" class="group cursor-pointer p-5 bg-white rounded-3xl border border-slate-100 flex items-center gap-4 card-hover shadow-sm">
-                            <img src="https://ui-avatars.com/api/?name=Roberto+Gomez&background=116bcf&color=fff&size=100" alt="Roberto Gómez" class="w-14 h-14 rounded-2xl border-2 border-[#116bcf]/10 group-hover:scale-105 transition-all">
-                            <div>
-                                <h4 class="text-sm font-semibold text-slate-800 group-hover:text-[#116bcf]">Roberto Gómez</h4>
-                                <p class="text-[#116bcf] font-semibold text-[8px] uppercase tracking-widest">Senior Agile Coach</p>
-                                <span class="text-[7px] text-slate-400 font-bold uppercase mt-1 block tracking-tighter">Ver biografía completa</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 7. Certificados -->
-                <section id="certificado">
-                    <div class="bg-gradient-to-br from-slate-950 to-[#0f172a] rounded-[2rem] p-8 md:p-10 text-white relative overflow-hidden shadow-2xl">
-                        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
-                            <div class="flex-1 w-full">
-                                <span class="text-[#06d0c6] text-[9px] font-semibold uppercase tracking-[0.4em] mb-3 block">Reconocimiento</span>
-                                <h2 class="text-2xl md:text-3xl font-semibold mb-4 italic leading-tight">Certificación Oficial</h2>
-                                <p class="text-white/70 text-sm leading-relaxed mb-4">
-                                    Al completar satisfactoriamente el programa educativo, recibirás una acreditación con validez internacional. Nuestro diploma digital es totalmente verificable mediante un código QR único que garantiza tu excelencia profesional.
-                                </p>
-                            </div>
-                            <div class="flex-shrink-0 float-animation w-full md:w-auto flex justify-center">
-                                <div class="bg-white rounded-2xl p-2 shadow-2xl transform rotate-3">
-                                    <img src="https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&q=80&w=400" 
-                                         alt="" 
-                                         class="w-48 rounded-xl opacity-90">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-
-            <!-- Sidebar Inversión (Section to track) -->
-            <div class="lg:col-span-4">
-                <div class="sticky top-6 space-y-4">
-                    <div id="purchase-section" class="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden transition-all duration-300">
-                        <div class="p-6 md:p-7">
-                            <div class="mb-5">
-                                <span class="text-slate-400 text-[8px] font-bold uppercase tracking-widest mb-1 block text-center lg:text-left">Inversión del programa</span>
-                                <div class="flex items-baseline justify-center lg:justify-start gap-3">
-                                    <span class="text-5xl font-semibold text-[#116bcf] tracking-tighter">$199</span>
-                                    <span class="text-slate-300 line-through text-lg font-semibold">$249</span>
-                                </div>
-                            </div>
-
-                            <div class="space-y-2 mb-6">
-                                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <i data-lucide="radio" class="w-3.5 h-3.5 text-[#116bcf]"></i>
-                                        <span class="font-semibold text-slate-700 text-[10px]">Modalidad</span>
-                                    </div>
-                                    <span class="font-bold text-[#116bcf] text-[10px]">En Vivo</span>
-                                </div>
-                                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <i data-lucide="timer" class="w-3.5 h-3.5 text-[#06d0c6]"></i>
-                                        <span class="font-semibold text-slate-700 text-[10px]">Duración</span>
-                                    </div>
-                                    <span class="font-bold text-slate-500 text-[10px]">40 horas</span>
-                                </div>
-                                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-500"></i>
-                                        <span class="font-semibold text-slate-700 text-[10px]">Inicio</span>
-                                    </div>
-                                    <span class="font-bold text-slate-500 text-[10px]">21 Ene, 2026</span>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-slate-900 text-white shadow-lg">
-                                    <div class="flex items-center gap-2 mb-2 text-[#06d0c6]">
-                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                        <span class="text-[9px] font-bold uppercase tracking-widest">Horario Nocturno</span>
-                                    </div>
-                                    <div class="space-y-1 text-[10px]">
-                                        <div class="flex justify-between font-medium"><span class="opacity-50">Días:</span><span>Martes y Jueves</span></div>
-                                        <div class="flex justify-between font-medium"><span class="opacity-50">Hora:</span><span>19:00 - 22:00</span></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="space-y-2">
-                                <button class="w-full bg-[#116bcf] hover:bg-[#0a4d96] text-white font-semibold py-3 rounded-xl transition-all shadow-lg text-xs uppercase tracking-widest">
-                                    Inscribirse Ahora
-                                </button>
-                                <button class="w-full bg-white border-2 border-slate-100 text-slate-800 hover:border-[#116bcf] hover:text-[#116bcf] font-semibold py-3 rounded-xl transition-all flex items-center justify-center gap-2 text-[9px] uppercase tracking-widest">
-                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
-                                    Al Carrito
-                                </button>
-                                
-                                <div class="flex items-center gap-3 py-1">
-                                    <div class="flex-1 h-px bg-slate-100"></div>
-                                    <span class="text-[7px] text-slate-300 font-bold uppercase tracking-widest text-center">Atención</span>
-                                    <div class="flex-1 h-px bg-slate-100"></div>
-                                </div>
-
-                                <a href="https://wa.me/123456789" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-center">
-                                    <i data-lucide="message-circle" class="w-4 h-4 text-white"></i>
-                                    WhatsApp
-                                </a>
-                                
-                                <p class="text-center text-[7px] text-slate-400 mt-2 font-semibold uppercase tracking-widest">
-                                    <i data-lucide="lock" class="w-3 h-3 text-[#116bcf] inline mr-1"></i> Pago 100% seguro
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Botones Flotantes Móviles -->
-    <div id="mobile-floating-ctas" class="fixed bottom-6 right-6 flex flex-col gap-4 z-[60] md:hidden floating-cta-scale opacity-100 scale-100">
-        <!-- Botón de Carrito con "+" -->
-        <button class="w-14 h-14 bg-[#116bcf] text-white rounded-full shadow-[0_10px_25px_-5px_rgba(17,107,207,0.5)] flex items-center justify-center relative active:scale-90 transition-transform">
-            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
-            <div class="absolute -top-1 -right-1 bg-[#06d0c6] text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
-                <i data-lucide="plus" class="w-3 h-3"></i>
-            </div>
-        </button>
-        <!-- Botón de WhatsApp -->
-        <a href="https://wa.me/123456789" class="w-14 h-14 bg-[#06d0c6] text-white rounded-full shadow-[0_10px_25px_-5px_rgba(6,208,198,0.5)] flex items-center justify-center active:scale-90 transition-transform">
-            <i data-lucide="message-circle" class="w-7 h-7"></i>
-        </a>
-    </div>
-
-    <footer class="bg-slate-950 text-slate-700 py-10 text-center border-t border-white/5">
-        <div class="container mx-auto px-6 font-semibold uppercase tracking-widest text-[8px]">
-            &copy; 2026 Academia de Especialización Profesional Pro. Calidad y Futuro Digital.
-        </div>
-    </footer>
-
-    <!-- Modal Docente -->
-    <div id="docente1" class="modal">
-        <div class="modal-overlay" onclick="closeModal('docente1')"></div>
-        <div class="modal-content relative bg-white w-full max-w-lg rounded-[2rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300 mx-4">
-            <button onclick="closeModal('docente1')" class="absolute top-4 right-4 p-2 bg-slate-100 rounded-xl hover:bg-red-50 hover:text-red-500 transition-colors z-10">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <div class="flex flex-col md:flex-row">
-                <div class="md:w-1/3 bg-[#116bcf] p-6 flex flex-col items-center justify-center text-white text-center">
-                    <img src="https://ui-avatars.com/api/?name=Roberto+Gomez&background=fff&color=116bcf&size=150" alt="" class="w-20 h-20 rounded-2xl border-4 border-white/30 shadow-xl mb-3">
-                    <h3 class="font-semibold text-base uppercase leading-tight">Roberto Gómez</h3>
-                    <p class="text-[8px] mt-2 font-bold uppercase tracking-widest opacity-70">Senior Agile Coach</p>
-                </div>
-                <div class="md:w-2/3 p-6">
-                    <h4 class="text-[#116bcf] font-bold text-[10px] uppercase tracking-widest mb-3">Perfil del Docente</h4>
-                    <p class="text-slate-600 text-xs leading-relaxed mb-4 font-medium">Líder experto con más de 12 años de experiencia internacional transformando organizaciones corporativas mediante marcos ágiles escalados (SAFe).</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-[#116bcf] shadow-sm"><i data-lucide="linkedin" class="w-4 h-4"></i></div>
-                        <span class="text-[10px] font-bold text-slate-800 uppercase tracking-widest">LinkedIn Profile</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 2. Librerías de React y Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <script>
-        lucide.createIcons();
-
-        // Lógica de Acordeón
-        document.querySelectorAll('.accordion-header').forEach(header => {
-            header.addEventListener('click', () => {
-                const item = header.parentElement;
-                const isActive = item.classList.contains('active');
-                document.querySelectorAll('.accordion-item').forEach(other => other.classList.remove('active'));
-                if (!isActive) item.classList.add('active');
-            });
-        });
-
-        // Lógica de Modales
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // --- LÓGICA DE VISIBILIDAD DE BOTONES FLOTANTES ---
-        const purchaseSection = document.getElementById('purchase-section');
-        const floatingCtas = document.getElementById('mobile-floating-ctas');
-
-        window.addEventListener('scroll', () => {
-            if (!purchaseSection || !floatingCtas) return;
-
-            const rect = purchaseSection.getBoundingClientRect();
-            // Detectamos si la sección de compra está visible en el viewport
-            const isPurchaseVisible = (rect.top < window.innerHeight && rect.bottom >= 0);
-
-            if (isPurchaseVisible) {
-                // Ocultar suavemente
-                floatingCtas.style.opacity = '0';
-                floatingCtas.style.transform = 'scale(0.8)';
-                floatingCtas.style.pointerEvents = 'none';
-            } else {
-                // Mostrar suavemente
-                floatingCtas.style.opacity = '1';
-                floatingCtas.style.transform = 'scale(1)';
-                floatingCtas.style.pointerEvents = 'auto';
-            }
-        });
-
-        // --- LÓGICA CANVAS RED DE NODOS ---
-        const canvas = document.getElementById('networkCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, nodes = [];
-
-        function resize() {
-            width = canvas.width = canvas.parentElement.offsetWidth;
-            height = canvas.height = canvas.parentElement.offsetHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Node {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.3;
-                this.vy = (Math.random() - 0.5) * 0.3;
-                this.size = Math.random() * 1.5 + 0.5;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(6, 208, 198, 0.4)';
-                ctx.fill();
-            }
-        }
-
-        function init() {
-            nodes = [];
-            const nodeCount = window.innerWidth < 768 ? 12 : 25;
-            for (let i = 0; i < nodeCount; i++) nodes.push(new Node());
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < nodes.length; i++) {
-                nodes[i].update();
-                nodes[i].draw();
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const dx = nodes[i].x - nodes[j].x;
-                    const dy = nodes[i].y - nodes[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    const connectionDistance = 150;
-                    if (dist < connectionDistance) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(17, 107, 207, ${0.12 * (1 - dist/connectionDistance)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(nodes[i].x, nodes[i].y);
-                        ctx.lineTo(nodes[j].x, nodes[j].y);
-                        ctx.stroke();
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#116bcf',
+                            dark: '#0f172a',
+                            teal: '#06d0c6', /* Mantenido para detalles menores, pero reducido su uso */
+                            slate: '#304c69'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
                     }
                 }
             }
-            requestAnimationFrame(animate);
-        }
-
-        init();
-        animate();
-    </script>
-
-    <!-- Script para Cursor Personalizado -->
-    <script>
-        const dot = document.getElementById('cursor-dot');
-        const outline = document.getElementById('cursor-outline');
-        
-        let mouseX = 0;
-        let mouseY = 0;
-        let outlineX = 0;
-        let outlineY = 0;
-
-        // Velocidad de seguimiento (0.1 a 0.2 es ideal para inercia tech)
-        const speed = 0.15;
-
-        // Actualizar posición del mouse
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // El punto pequeño es instantáneo
-            dot.style.left = `${mouseX}px`;
-            dot.style.top = `${mouseY}px`;
-
-            // Generar partículas de vez en cuando
-            if (Math.random() > 0.85) {
-                createParticle(mouseX, mouseY);
-            }
-        });
-
-        // Función para crear partículas
-        function createParticle(x, y) {
-            const p = document.createElement('div');
-            p.className = 'tech-particle';
-            const size = Math.random() * 5 + 2;
-            p.style.width = `${size}px`;
-            p.style.height = `${size}px`;
-            p.style.left = `${x}px`;
-            p.style.top = `${y}px`;
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), 800);
-        }
-
-        // Animación suave (LERP) para el aura
-        function animateCursor() {
-            let distX = mouseX - outlineX;
-            let distY = mouseY - outlineY;
-            
-            outlineX = outlineX + (distX * speed);
-            outlineY = outlineY + (distY * speed);
-            
-            outline.style.left = `${outlineX}px`;
-            outline.style.top = `${outlineY}px`;
-            
-            requestAnimationFrame(animateCursor);
-        }
-
-        // Detectar elementos interactivos para cambiar el tamaño
-        function initHoverEffects() {
-            const interactiveElements = 'a, button, .interactive, input, select';
-            
-            document.addEventListener('mouseover', (e) => {
-                if (e.target.closest(interactiveElements)) {
-                    document.body.classList.add('cursor-hover');
-                }
-            });
-
-            document.addEventListener('mouseout', (e) => {
-                if (e.target.closest(interactiveElements)) {
-                    document.body.classList.remove('cursor-hover');
-                }
-            });
-        }
-
-        // Iniciar cuando el DOM esté listo
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                animateCursor();
-                initHoverEffects();
-            });
-        } else {
-            animateCursor();
-            initHoverEffects();
         }
     </script>
 
-    <!-- Script para Menú Móvil -->
-    <script>
-        const btn = document.getElementById('mobile-menu-button');
-        const menu = document.getElementById('mobile-menu');
-        const icon = document.getElementById('menu-icon');
-
-        if (btn && menu && icon) {
-            btn.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                if (menu.classList.contains('hidden')) {
-                    icon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-                } else {
-                    icon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-                }
-            });
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc;
         }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-blue selection:text-white">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        const { useState } = React;
+
+        const CursoOPD = () => {
+            const [activeTab, setActiveTab] = useState('info');
+            const [expandedModuleId, setExpandedModuleId] = useState(1);
+
+            // Datos exactos de tu código proporcionado
+            const modulesData = [
+                {
+                    id: 1,
+                    title: "Gobernanza, Principios y Legalidad del Dato",
+                    hours: "10 horas",
+                    topicCount: "7 temas",
+                    topics: [
+                        "Tema 1: Marco normativo: Ley 29733 y D.S. N.° 016-2024-JUS.",
+                        "Tema 2: Principios aplicables, con foco en responsabilidad proactiva y transparencia.",
+                        "Tema 3: Identificación de roles: titular, encargado y responsable; implicancias prácticas.",
+                        "Tema 4: Deber de informar: auditoría de formularios web y verificación de elementos del Art. 18 (finalidad, destinatarios, banco de datos, entre otros).",
+                        "Tema 5: Uso de checklist de la Guía de Deber de Informar de la ANPDP.",
+                        "Tema 6: Caso de estudio: Caso CB Fintech (apps de préstamos) y proporcionalidad en la recopilación de datos.",
+                        "Tema 7: Taller/Laboratorio: Auditoría de formularios web (basado en el Caso Leche Gloria)."
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Gestión de Consentimiento y Derechos ARCO",
+                    hours: "10 horas",
+                    topicCount: "8 temas",
+                    topics: [
+                        "Tema 1: Consentimiento válido: libre, previo, expreso e informado.",
+                        "Tema 2: Excepciones y riesgos de consentimiento defectuoso.",
+                        "Tema 3: Controles contra casillas pre-marcadas y patrones oscuros.",
+                        "Tema 4: Operación de mesa de ayuda legal para derechos ARCO: criterios, plazos y trazabilidad.",
+                        "Tema 5: Respuesta a solicitudes complejas: entrega de información y tratamiento de terceros.",
+                        "Tema 6: Desindexación/oposición: construcción del argumento de “motivo legítimo”.",
+                        "Tema 7: Caso de estudio: Caso Alfin Banco y uso/compra de bases de datos para fines publicitarios.",
+                        "Tema 8: Taller/Laboratorio: Simulación de respuesta ARCO (basado en Caso Plaza Vea/Food Retail y Caso Google Search)."
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Gestión de Riesgos y Seguridad de la Información",
+                    hours: "10 horas",
+                    topicCount: "8 temas",
+                    topics: [
+                        "Tema 1: Medidas técnicas y organizativas; referencia de buenas prácticas (ISO 27001).",
+                        "Tema 2: Incidente de seguridad vs. brecha de datos: criterios y gestión.",
+                        "Tema 3: Obligación de reportar incidentes en 48 horas según el nuevo reglamento.",
+                        "Tema 4: Controles mínimos para exigir al área de TI bajo la tríada CID (confidencialidad, integridad y disponibilidad).",
+                        "Tema 5: Técnicas de anonimización y seudonimización: demostración práctica en bases de datos.",
+                        "Tema 6: Diferencias técnicas: cifrado, hashing y tokenización.",
+                        "Tema 7: Caso de estudio: fallos de seguridad comunes (según guías de la autoridad).",
+                        "Tema 8: Taller/Laboratorio: Tabletop exercise “Simulación de crisis” (escenario ransomware con filtración de datos de salud)."
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Fiscalización, Sanciones y Nuevos Derechos",
+                    hours: "10 horas",
+                    topicCount: "7 temas",
+                    topics: [
+                        "Tema 1: Nuevo reglamento: derecho de portabilidad (Art. 76) y consideraciones de implementación.",
+                        "Tema 2: Perfil del OPD y su registro.",
+                        "Tema 3: Privacidad e IA/Big Data: sesgos algorítmicos y cumplimiento de proporcionalidad.",
+                        "Tema 4: Debate aplicado: portabilidad en telecomunicaciones o banca (formatos interoperables).",
+                        "Tema 5: Evaluación de Impacto en Protección de Datos (EIPD) aplicada a un sistema de IA para perfilamiento de clientes.",
+                        "Tema 6: Taller/Laboratorio: “Procedimiento sancionador” (audiencia simulada ante la ANPDP).",
+                        "Tema 7: Caso de estudio: Caso Alfin Banco (recolección ilícita de datos) como base del ejercicio."
+                    ]
+                }
+            ];
+
+            const toggleModule = (id) => {
+                setExpandedModuleId(expandedModuleId === id ? null : id);
+            };
+
+            return (
+                <div className="w-full">
+                    
+                    {/* 1. Banner Principal (Diseño Wow + Contenido Tuyo) */}
+                    <div className="relative w-full min-h-[500px] flex items-center justify-center overflow-hidden bg-brand-dark">
+                        {/* Fondos */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-black via-slate-900 to-[#0c4a8e] opacity-95 z-0"></div>
+                        <div className="absolute inset-0 z-0">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" alt="Fondo Tech" className="w-full h-full object-cover opacity-20 mix-blend-overlay" />
+                        </div>
+                        
+                        {/* Partículas decorativas */}
+                        <div className="absolute top-20 right-20 w-64 h-64 bg-brand-blue rounded-full blur-[100px] opacity-20 animate-pulse"></div>
+                        <div className="absolute bottom-20 left-20 w-64 h-64 bg-brand-teal rounded-full blur-[100px] opacity-20 animate-pulse delay-700"></div>
+
+                        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-20 flex flex-col justify-center h-full">
+                            <div className="animate-slide-up">
+                                <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-teal text-xs font-bold tracking-widest mb-6 shadow-lg">
+                                    <span className="w-2 h-2 rounded-full bg-brand-teal animate-ping"></span>
+                                    ESPECIALIZACIÓN LEGAL Y TÉCNICA
+                                </span>
+                                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6 max-w-4xl tracking-tight">
+                                    Curso de Especialización: <br/>
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">
+                                        Oficial de Protección de Datos Personales (OPD)
+                                    </span>
+                                </h1>
+                                <p className="text-slate-300 text-base md:text-lg lg:text-xl mb-8 max-w-2xl leading-relaxed font-light border-l-4 border-brand-teal pl-6">
+                                    Domina la implementación práctica de la Ley de Protección de Datos y el D.S. N.° 016-2024-JUS. Gestiona derechos ARCO, incidentes y defensa legal.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Contenedor Principal Flotante */}
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 pb-20">
+                        <div className="flex flex-col lg:flex-row gap-8">
+
+                            {/* COLUMNA IZQUIERDA (Contenido) */}
+                            <div className="flex-1 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                                
+                                {/* Navegación Tabs - Ajustada para Móvil (Sin Scroll) */}
+                                <div className="border-b border-gray-100 bg-white sticky top-0 z-30">
+                                    <nav className="flex w-full">
+                                        {['info', 'malla', 'docente'].map((tab) => (
+                                            <button 
+                                                key={tab}
+                                                onClick={() => setActiveTab(tab)} 
+                                                className={`flex-1 py-4 sm:py-5 px-1 sm:px-6 font-bold text-[10px] sm:text-sm uppercase tracking-wide transition-all duration-300 text-center relative
+                                                    ${activeTab === tab 
+                                                        ? 'text-brand-blue bg-blue-50/50' 
+                                                        : 'text-slate-500 hover:text-slate-800 hover:bg-gray-50'}`}
+                                            >
+                                                {tab === 'info' ? 'Información' : tab === 'malla' ? 'Malla Curricular' : 'Docentes'}
+                                                {activeTab === tab && (
+                                                    <span className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue to-brand-teal rounded-t-full"></span>
+                                                )}
+                                            </button>
+                                        ))}
+                                    </nav>
+                                </div>
+
+                                <div className="p-6 md:p-10 min-h-[600px]">
+                                    
+                                    {/* TAB: INFORMACIÓN */}
+                                    {activeTab === 'info' && (
+                                        <div className="animate-fade-in space-y-12">
+                                            
+                                            {/* Descripción (Con negritas azules como pediste) */}
+                                            <section>
+                                                <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                                                    <div className="p-2 bg-brand-teal/10 rounded-lg text-brand-teal"><i className="fa-solid fa-scale-balanced"></i></div>
+                                                    Descripción del Curso
+                                                </h3>
+                                                <p className="text-slate-600 leading-8 text-justify">
+                                                    Este curso de especialización forma competencias para desempeñarse como <span className="font-medium text-slate-900">Oficial de Protección de Datos Personales (OPD)</span> en el contexto peruano, con un enfoque de <span className="font-medium text-slate-900">implementación práctica, gestión de crisis y defensa legal</span>. A partir del marco de la <span className="font-medium text-slate-900">Ley N.° 29733</span> y el <span className="font-medium text-slate-900">D.S. N.° 016-2024-JUS</span>, el participante aprenderá a <span className="font-medium text-slate-900">diagnosticar la licitud de tratamientos</span>, diseñar avisos y cláusulas informativas, operar la <span className="font-medium text-slate-900">gestión del consentimiento</span> y la <span className="font-medium text-slate-900">atención de derechos ARCO</span>, y responder ante <span className="font-medium text-slate-900">incidentes de seguridad</span> y <span className="font-medium text-slate-900">procedimientos sancionadores</span>. La metodología prioriza el <span className="font-medium text-slate-900">aprendizaje aplicado (60%)</span> mediante talleres, laboratorios, simulaciones y ejercicios tipo “tabletop”, complementado con teoría normativa (40%) para asegurar criterio técnico y trazabilidad de cumplimiento.
+                                                </p>
+                                            </section>
+
+                                            {/* Objetivos */}
+                                            <section>
+                                                <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                                                    <div className="p-2 bg-brand-blue/10 rounded-lg text-brand-blue"><i className="fa-solid fa-bullseye"></i></div>
+                                                    Objetivos del Curso
+                                                </h3>
+                                                <div className="grid md:grid-cols-1 gap-4">
+                                                    {[
+                                                        "Diagnosticar la licitud de tratamientos de datos personales e identificar roles (titular, encargado y responsable) con enfoque de responsabilidad proactiva.",
+                                                        "Redactar cláusulas informativas y políticas de privacidad conforme al deber de informar y sus elementos obligatorios.",
+                                                        "Implementar mecanismos de consentimiento válidos y controles para evitar prácticas engañosas.",
+                                                        "Operativizar la atención de derechos ARCO mediante flujos, criterios de procedencia e instrumentos de respuesta.",
+                                                        "Gestionar riesgos e incidentes de seguridad, incluyendo criterios de notificabilidad y comunicaciones de crisis.",
+                                                        "Preparar estrategias de defensa frente a fiscalización y procedimiento sancionador, incluyendo cálculo de multas y atenuantes.",
+                                                        "Evaluar implicancias de nuevas tecnologías (IA/Big Data) en privacidad, incluyendo sesgos y evaluaciones de impacto."
+                                                    ].map((obj, i) => (
+                                                        <div key={i} className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 hover:border-brand-blue/30 hover:shadow-lg hover:bg-blue-50/30 transition-all duration-300 bg-white">
+                                                            <div className="mt-1 w-5 h-5 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue text-xs flex-shrink-0">
+                                                                <i className="fa-solid fa-check"></i>
+                                                            </div>
+                                                            <span className="text-slate-700 text-sm font-medium">{obj}</span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </section>
+
+                                            {/* Dirigido a */}
+                                            <section>
+                                                <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                                                    <div className="p-2 bg-purple-100 rounded-lg text-purple-600"><i className="fa-solid fa-users"></i></div>
+                                                    Dirigido a
+                                                </h3>
+                                                <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-2xl p-6 relative overflow-hidden">
+                                                    <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/5 rounded-full -mr-10 -mt-10 blur-3xl"></div>
+                                                    <ul className="space-y-4 relative z-10">
+                                                        {[
+                                                            "Oficiales de Protección de Datos Personales (OPD) en ejercicio o en proceso de designación.",
+                                                            "Responsables de cumplimiento (compliance), riesgos, auditoría y control interno.",
+                                                            "Profesionales de asesoría legal corporativa y derecho administrativo/sancionador.",
+                                                            "Responsables de seguridad de la información, TI, ciberseguridad y gobierno de datos.",
+                                                            "Equipos de atención al cliente/ciudadano y mesas de ayuda con gestión de solicitudes ARCO."
+                                                        ].map((target, i) => (
+                                                            <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
+                                                                <span className="w-1.5 h-1.5 mt-1.5 rounded-full bg-brand-blue flex-shrink-0"></span>
+                                                                <span>{target}</span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </section>
+                                            
+                                            {/* Metodología */}
+                                            <section>
+                                                <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                                                    <div className="p-2 bg-orange-100 rounded-lg text-orange-600"><i className="fa-solid fa-chalkboard-user"></i></div>
+                                                    Metodología y Evaluación
+                                                </h3>
+                                                <div className="grid sm:grid-cols-2 gap-6">
+                                                    <div className="group p-6 bg-white border border-gray-200 rounded-2xl hover:shadow-xl hover:border-brand-teal transition-all duration-300">
+                                                        <h5 className="font-bold text-slate-800 text-lg mb-2 group-hover:text-brand-teal transition-colors">Enfoque Práctico</h5>
+                                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-4">
+                                                            <div className="bg-brand-teal h-2 rounded-full" style={{width: '60%'}}></div>
+                                                        </div>
+                                                        <p className="text-sm text-slate-500">60% Talleres, Simulaciones y Laboratorios / 40% Teoría Normativa.</p>
+                                                    </div>
+                                                    <div className="group p-6 bg-white border border-gray-200 rounded-2xl hover:shadow-xl hover:border-brand-blue transition-all duration-300">
+                                                        <h5 className="font-bold text-slate-800 text-lg mb-2 group-hover:text-brand-blue transition-colors">Evaluación</h5>
+                                                        <div className="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                                                            <i className="fa-solid fa-star text-yellow-400"></i>
+                                                            <span>Nota mínima 14</span>
+                                                        </div>
+                                                        <p className="text-sm text-slate-500">80% de asistencia obligatoria.</p>
+                                                    </div>
+                                                </div>
+                                            </section>
+
+                                            {/* Requisitos */}
+                                            <section>
+                                                <h3 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                                                    <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><i className="fa-solid fa-list-check"></i></div>
+                                                    Requisitos
+                                                </h3>
+                                                <ul className="list-disc pl-5 text-sm text-slate-600 space-y-2 marker:text-brand-blue">
+                                                    <li>Conocimientos básicos de procesos organizacionales y manejo de documentación (recomendable experiencia en compliance, legal, TI o seguridad).</li>
+                                                    <li>Manejo funcional de herramientas ofimáticas (Word/Excel) para elaboración de plantillas y matriz de multas.</li>
+                                                    <li>Conexión estable a internet y equipo para participar en talleres y simulaciones.</li>
+                                                </ul>
+                                            </section>
+                                        </div>
+                                    )}
+
+                                    {/* TAB: MALLA CURRICULAR */}
+                                    {activeTab === 'malla' && (
+                                        <div className="animate-fade-in">
+                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+                                                <h3 className="text-2xl font-bold text-slate-900">Plan de Estudios</h3>
+                                                <span className="inline-flex items-center px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg">
+                                                    <i className="fa-solid fa-layer-group mr-2 text-brand-teal"></i> 4 Módulos
+                                                </span>
+                                            </div>
+                                            
+                                            <div className="space-y-4">
+                                                {modulesData.map((mod) => (
+                                                    <div 
+                                                        key={mod.id} 
+                                                        className={`border rounded-2xl overflow-hidden transition-all duration-300 ${expandedModuleId === mod.id ? 'border-brand-blue shadow-lg bg-blue-50/10' : 'border-gray-200 bg-white hover:border-gray-300'}`}
+                                                    >
+                                                        <div 
+                                                            className="p-5 flex justify-between items-center cursor-pointer select-none"
+                                                            onClick={() => toggleModule(mod.id)}
+                                                        >
+                                                            <div className="flex items-center gap-4">
+                                                                {/* Icono Azul en lugar de Turquesa */}
+                                                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm transition-all duration-300 shadow-sm ${expandedModuleId === mod.id ? 'bg-gradient-to-br from-brand-blue to-blue-600 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                                                                    {mod.id}
+                                                                </div>
+                                                                <div>
+                                                                    <h4 className={`font-bold text-sm sm:text-lg transition-colors ${expandedModuleId === mod.id ? 'text-brand-blue' : 'text-slate-700'}`}>
+                                                                        {mod.title}
+                                                                    </h4>
+                                                                    <div className="flex items-center gap-3 mt-1 text-xs font-medium text-slate-400 uppercase tracking-wide">
+                                                                        <span><i className="fa-regular fa-clock mr-1"></i>{mod.hours}</span>
+                                                                        <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+                                                                        <span><i className="fa-solid fa-list-ul mr-1"></i>{mod.topicCount}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${expandedModuleId === mod.id ? 'bg-brand-blue text-white rotate-180' : 'bg-gray-50 text-gray-400'}`}>
+                                                                <i className="fa-solid fa-chevron-down text-xs"></i>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div className={`transition-all duration-500 ease-in-out overflow-hidden ${expandedModuleId === mod.id ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                                                            <div className="p-6 pt-0 border-t border-dashed border-gray-200/50">
+                                                                <ul className="space-y-4 mt-4">
+                                                                    {mod.topics.map((topic, index) => {
+                                                                        const isSpecial = topic.includes('Taller') || topic.includes('Caso');
+                                                                        return (
+                                                                            <li key={index} className="flex gap-3 text-sm text-slate-600 leading-relaxed group">
+                                                                                {/* Puntos de lista en Azul */}
+                                                                                <div className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors ${isSpecial ? 'bg-brand-blue' : 'bg-slate-300 group-hover:bg-brand-blue'}`}></div>
+                                                                                <span className={isSpecial ? 'font-medium text-slate-800' : ''} 
+                                                                                      dangerouslySetInnerHTML={{ __html: topic.replace(/(Taller\/Laboratorio|Caso de estudio)/g, '<span class="text-brand-blue font-bold">$1</span>') }} 
+                                                                                />
+                                                                            </li>
+                                                                        )
+                                                                    })}
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* TAB: DOCENTES */}
+                                    {activeTab === 'docente' && (
+                                        <div className="animate-fade-in">
+                                            <h3 className="text-2xl font-bold text-slate-900 mb-8">Plana Docente</h3>
+                                            <div className="grid gap-8">
+                                                {/* Docente 1 */}
+                                                <div className="group relative bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 hover:shadow-2xl hover:shadow-blue-900/10 transition-all duration-500 hover:-translate-y-1">
+                                                    <div className="absolute top-0 left-0 w-1 h-full bg-brand-blue rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                                    <div className="flex flex-col sm:flex-row gap-6 items-start">
+                                                        <div className="relative">
+                                                            <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-slate-100 to-white border border-gray-100 flex items-center justify-center text-slate-400 font-bold text-2xl shadow-inner">
+                                                                JN
+                                                            </div>
+                                                            <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center text-white shadow-lg">
+                                                                <i className="fa-solid fa-shield-halved text-xs"></i>
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex-1">
+                                                            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+                                                                <div>
+                                                                    <h4 className="text-xl font-bold text-slate-900 group-hover:text-brand-blue transition-colors">Jocelyne Nogueira</h4>
+                                                                    <p className="text-xs font-bold text-brand-blue uppercase tracking-wider">Especialista en Seguridad de la Información</p>
+                                                                </div>
+                                                                <a href="#" className="text-slate-400 hover:text-[#0077b5] transition-colors">
+                                                                    <i className="fa-brands fa-linkedin text-2xl"></i>
+                                                                </a>
+                                                            </div>
+                                                            <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                                                                Experta en gestión de incidentes y ciberseguridad con más de 10 años de trayectoria. Ha liderado equipos de respuesta ante brechas de datos en el sector bancario y fintech. Su enfoque combina la normativa legal con los estándares técnicos ISO 27001.
+                                                            </p>
+                                                            <div className="flex flex-wrap gap-2">
+                                                                {['Ciberseguridad', 'ISO 27001', 'Gestión de Riesgos'].map(tag => (
+                                                                    <span key={tag} className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-medium text-slate-600">
+                                                                        {tag}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {/* Docente 2 */}
+                                                <div className="group relative bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 hover:shadow-2xl hover:shadow-teal-900/10 transition-all duration-500 hover:-translate-y-1">
+                                                    <div className="absolute top-0 left-0 w-1 h-full bg-brand-teal rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                                    <div className="flex flex-col sm:flex-row gap-6 items-start">
+                                                        <div className="relative">
+                                                            <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-slate-100 to-white border border-gray-100 flex items-center justify-center text-slate-400 font-bold text-2xl shadow-inner">
+                                                                AZ
+                                                            </div>
+                                                            <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-teal rounded-lg flex items-center justify-center text-white shadow-lg">
+                                                                <i className="fa-solid fa-scale-balanced text-xs"></i>
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex-1">
+                                                            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+                                                                <div>
+                                                                    <h4 className="text-xl font-bold text-slate-900 group-hover:text-brand-teal transition-colors">Anais Zavala</h4>
+                                                                    <p className="text-xs font-bold text-brand-teal uppercase tracking-wider">Especialista en Protección de Datos</p>
+                                                                </div>
+                                                                <a href="#" className="text-slate-400 hover:text-[#0077b5] transition-colors">
+                                                                    <i className="fa-brands fa-linkedin text-2xl"></i>
+                                                                </a>
+                                                            </div>
+                                                            <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                                                                Abogada especializada en Derecho Digital y Privacidad. Cuenta con amplia experiencia en la implementación de Programas de Protección de Datos Personales y auditorías de cumplimiento normativo ante la ANPDP.
+                                                            </p>
+                                                            <div className="flex flex-wrap gap-2">
+                                                                {['Derecho Digital', 'Compliance', 'Auditoría Legal'].map(tag => (
+                                                                    <span key={tag} className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-md text-xs font-medium text-slate-600">
+                                                                        {tag}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* CERTIFICACIÓN */}
+                                <div className="border-t border-gray-100 bg-gray-50/50 p-6 md:p-10">
+                                    <div className="rounded-2xl p-1 bg-gradient-to-r from-brand-blue to-brand-teal shadow-2xl">
+                                        <div className="bg-slate-900 rounded-xl p-8 relative overflow-hidden">
+                                            {/* Fondo abstracto */}
+                                            <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                                            <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-blue/30 rounded-full blur-[80px]"></div>
+                                            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-brand-teal/20 rounded-full blur-[80px]"></div>
+
+                                            <div className="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                                                <div className="flex-1 text-center md:text-left">
+                                                    <div className="inline-block px-3 py-1 rounded bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest mb-4 border border-white/10">
+                                                        Certificación Oficial
+                                                    </div>
+                                                    <h4 className="text-2xl font-bold text-white mb-3">Oficial de Protección de Datos Personales</h4>
+                                                    <p className="text-slate-400 text-sm mb-8 leading-relaxed max-w-lg">
+                                                        Al finalizar el programa y aprobar la evaluación final con una nota mínima de 14, obtendrás un certificado digital que acredita tus competencias normativas y técnicas para ejercer como OPD.
+                                                    </p>
+                                                    <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                                                        <button className="px-6 py-3 rounded-lg bg-white text-slate-900 font-bold text-xs uppercase tracking-wide hover:bg-gray-100 transition-colors">
+                                                            Ver Modelo
+                                                        </button>
+                                                        <div className="flex items-center gap-4 text-slate-400 text-xs">
+                                                            <span className="flex items-center gap-2"><i className="fa-brands fa-linkedin"></i> Compatible LinkedIn</span>
+                                                            <span className="flex items-center gap-2"><i className="fa-solid fa-qrcode"></i> QR Único</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* Mockup Certificado */}
+                                                <div className="w-full md:w-72 flex-shrink-0 perspective-1000">
+                                                    <div className="relative bg-white p-2 rounded-lg shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500 cursor-pointer group">
+                                                        <div className="aspect-[1.4/1] border-4 double border-slate-100 bg-slate-50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                                                            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-blue to-brand-teal"></div>
+                                                            <div className="w-14 h-14 rounded-full bg-blue-50 mb-3 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                                                <i className="fa-solid fa-award text-3xl text-brand-blue"></i>
+                                                            </div>
+                                                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">CERTIFICADO</div>
+                                                            <div className="text-sm font-black text-slate-800 leading-tight mb-3">Protección de Datos<br/>Personales</div>
+                                                            <div className="w-12 h-1 bg-brand-teal rounded-full"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* COLUMNA DERECHA (SIDEBAR FLOTANTE) */}
+                            <div className="w-full lg:w-[380px] lg:flex-shrink-0 relative z-30">
+                                <div className="sticky top-24 space-y-6">
+                                    
+                                    {/* Card de Compra */}
+                                    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-gray-100 overflow-hidden transform transition-all duration-300 hover:shadow-2xl">
+                                        <div className="bg-gradient-to-r from-slate-900 to-brand-blue p-1"></div>
+                                        <div className="bg-blue-50/50 p-3 text-center border-b border-blue-100">
+                                            <span className="text-xs font-bold text-brand-blue uppercase tracking-widest flex items-center justify-center gap-2">
+                                                <i className="fa-solid fa-video"></i> Virtual Sincrónica (Zoom)
+                                            </span>
+                                        </div>
+
+                                        <div className="p-8">
+                                            <div className="text-center mb-8">
+                                                {/* Precio del nuevo código */}
+                                                <div className="flex items-center justify-center gap-2 text-slate-900">
+                                                    <span className="text-2xl font-bold">S/</span>
+                                                    <span className="text-5xl font-black tracking-tighter">1,350</span>
+                                                    <span className="text-2xl font-bold">.00</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="space-y-5 mb-8">
+                                                <div className="flex items-center justify-between text-sm pb-4 border-b border-gray-50">
+                                                    <div className="flex items-center gap-3 text-slate-500">
+                                                        {/* Icono AZUL */}
+                                                        <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-brand-blue"><i className="fa-regular fa-calendar"></i></div>
+                                                        <span>Inicio</span>
+                                                    </div>
+                                                    <span className="font-bold text-slate-800">5 de Febrero 2026</span>
+                                                </div>
+                                                <div className="flex items-center justify-between text-sm pb-4 border-b border-gray-50">
+                                                    <div className="flex items-center gap-3 text-slate-500">
+                                                        {/* Icono AZUL */}
+                                                        <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-brand-blue"><i className="fa-regular fa-calendar-check"></i></div>
+                                                        <span>Fin</span>
+                                                    </div>
+                                                    <span className="font-bold text-slate-800">31 de Marzo 2026</span>
+                                                </div>
+                                                <div className="flex items-center justify-between text-sm pb-4 border-b border-gray-50">
+                                                    <div className="flex items-center gap-3 text-slate-500">
+                                                        {/* Icono AZUL */}
+                                                        <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-brand-blue"><i className="fa-regular fa-clock"></i></div>
+                                                        <span>Horario</span>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <span className="font-bold text-slate-800 block">Martes y Jueves</span>
+                                                        <span className="text-xs text-slate-400">7:30 pm - 10:00 pm</span>
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-center justify-between text-sm">
+                                                    <div className="flex items-center gap-3 text-slate-500">
+                                                        {/* Icono AZUL */}
+                                                        <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-brand-blue"><i className="fa-solid fa-stopwatch"></i></div>
+                                                        <span>Duración</span>
+                                                    </div>
+                                                    <span className="font-bold text-slate-800">90 Horas</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="space-y-3">
+                                                <button className="w-full bg-brand-blue hover:bg-blue-600 text-white font-bold py-4 px-4 rounded-xl shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
+                                                    <i className="fa-solid fa-cart-plus"></i>
+                                                    <span>Agregar al Carrito</span>
+                                                </button>
+                                                <button className="w-full bg-white border-2 border-green-500 text-green-600 font-bold py-4 px-4 rounded-xl hover:bg-green-50 transition-colors flex items-center justify-center gap-2">
+                                                    <i className="fa-brands fa-whatsapp text-xl"></i>
+                                                    <span>Consultar por WhatsApp</span>
+                                                </button>
+                                            </div>
+                                            
+                                            <p className="text-center mt-4 text-[10px] text-slate-400">
+                                                <i className="fa-solid fa-lock mr-1"></i> Pago 100% Seguro y Encriptado
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Share */}
+                                    <div className="text-center pb-8 lg:pb-0">
+                                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-3">Comparte este programa</p>
+                                        <div className="flex justify-center gap-3">
+                                            <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 text-brand-blue hover:scale-110 transition-all flex items-center justify-center"><i className="fa-brands fa-facebook-f"></i></button>
+                                            <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 text-brand-slate hover:scale-110 transition-all flex items-center justify-center"><i className="fa-brands fa-linkedin-in"></i></button>
+                                            <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 text-brand-teal hover:scale-110 transition-all flex items-center justify-center"><i className="fa-brands fa-whatsapp"></i></button>
+                                            <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 text-slate-500 hover:scale-110 transition-all flex items-center justify-center"><i className="fa-regular fa-envelope"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<CursoOPD />);
+
     </script>
 </body>
 </html>
